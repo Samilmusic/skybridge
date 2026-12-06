@@ -1,0 +1,79 @@
+/* One illustrated view at a time; no photographic stack or video downloads. */
+.sb-page .sb-hero .sb-hero-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center; }
+.sb-atlas {
+ --atlas-accent:#ffd7a3;
+ align-self:center;justify-self:end;
+ width:min(100%,490px);min-width:0;padding:7px;
+ border:1px solid #ffe0eb82;border-radius:24px;
+ background:#4b2a42;color:#fff6f8;
+ box-shadow:inset 0 1px 0 #fff6,0 20px 42px #15091b4f;
+}
+.sb-atlas[data-place="om"]{--atlas-accent:#bce4cf}
+.sb-atlas[data-place="tr"]{--atlas-accent:#ffd0b3}
+.sb-atlas[data-place="az"]{--atlas-accent:#e6cafd}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .sb-atlas {background:linear-gradient(152deg,#ffe2f137,#4e2847be 52%,#301d38aa);-webkit-backdrop-filter:blur(12px) saturate(133%);backdrop-filter:blur(12px) saturate(133%);}
+}
+.sb-atlas-stage { position:relative;isolation:isolate;overflow:hidden;aspect-ratio:2.1; border-radius:17px;background:#493453; }
+.sb-atlas-art {display:block;width:100%;height:100%;}
+.atlas-land {display:none;}
+.sb-atlas[data-place=ae] .atlas-ae,.sb-atlas[data-place=om] .atlas-om,.sb-atlas[data-place=tr] .atlas-tr,.sb-atlas[data-place=az] .atlas-az{display:inline;}
+.sb-atlas.is-motion .atlas-land{transform-origin:50% 50%;animation:atlas-arrival .56s cubic-bezier(.2,.65,.22,1) both}
+@keyframes atlas-arrival{from{opacity:.42;transform:scale(1.026)}to{opacity:1;transform:scale(1)}}
+.sb-atlas-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;position:absolute;top:8px;right:8px;left:9px}
+.sb-atlas-eyebrow{
+ display:inline-flex;align-items:center;gap:6px;width:max-content;
+ padding:7px 9px;border:1px solid #fff2e14d;border-radius:8px;
+ background:#251930dd;color:#fff4e8;font:750 .65rem/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.11em
+}
+.sb-atlas-eyebrow svg{flex:none}
+.sb-atlas-play{
+ width:44px;height:44px;display:grid;place-items:center;border:1px solid #fff8;border-radius:11px;
+ background:#281a33eb;color:#fff;cursor:pointer
+}
+.sb-atlas [hidden]{display:none!important}
+.sb-atlas-play[aria-label^="Pause"] .atlas-play-icon,.sb-atlas-play:not([aria-label^="Pause"]) .atlas-pause-icon{display:none}
+.sb-atlas-route{position:absolute;top:36%;left:4.8%;width:min(48%,205px);height:auto;pointer-events:none;}
+.sb-atlas-plane{
+ position:absolute;top:39%;left:10%;width:17px;height:17px;color:#fff6df;pointer-events:none;filter:drop-shadow(0 1px 3px #32243c);
+}
+.sb-atlas.is-motion .sb-atlas-plane{animation:atlas-flight 3.55s cubic-bezier(.25,.52,.45,1) both}
+@keyframes atlas-flight {
+ 0%{transform:translate3d(0,15px,0) scale(.75);opacity:0}
+ 15%{opacity:1}
+ 49%{transform:translate3d(54px,-5px,0) rotate(-7deg) scale(.95);opacity:1}
+ 76%{transform:translate3d(100px,0,0) rotate(7deg);opacity:1}
+ 100%{transform:translate3d(139px,-8px,0) rotate(-10deg);opacity:0}
+}
+.sb-atlas-info{display:flex;align-items:end;justify-content:space-between;gap:12px;padding:12px 10px 7px}
+.sb-atlas-place{min-width:0}
+.sb-atlas-tag{display:block;font:760 clamp(.55rem,1.4vw,.66rem)/1.35 system-ui,-apple-system,sans-serif;letter-spacing:.075em;color:var(--atlas-accent)}
+.sb-hero .sb-atlas h2{margin:3px 0 2px;color:#fff8fc;font-size:clamp(1.65rem,3.2vw,2.5rem);line-height:1.02;letter-spacing:-.035em}
+.sb-hero .sb-atlas p{margin:4px 0 0;color:#fff1f6;font-size:.84rem;line-height:1.35}
+.sb-atlas-visa{
+ display:inline-flex;flex:none;justify-content:center;align-items:center;gap:7px;min-height:44px;
+ padding:7px 10px;border:1px solid #fff4e7bd;border-radius:9px;background:#fff0e8;color:#361f34;
+ font:740 .82rem/1.1 system-ui,-apple-system,sans-serif;text-decoration:none;white-space:nowrap
+}
+.sb-atlas-visa:hover{background:#fff9f5}
+.sb-atlas-select{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:4px 3px 3px}
+.sb-atlas-select button {
+ min-width:0;min-height:44px;padding:5px 3px;border:1px solid #ffe2ed57;border-radius:9px;
+ background:#322039a8;color:#fff5f8;font:680 clamp(.65rem,1.4vw,.78rem)/1.15 system-ui,-apple-system,sans-serif;cursor:pointer
+}
+.sb-atlas-select button[aria-pressed=true]{background:var(--atlas-accent);border-color:var(--atlas-accent);color:#322239}
+.sb-atlas :is(a,button):focus-visible,.sb-atlas-track a:focus-visible{outline:3px solid #ffedb1;outline-offset:2px}
+.sb-atlas-track{margin:12px 0 5px}
+.sb-atlas-track a{display:inline-flex;flex-wrap:wrap;gap:5px;align-items:center;min-height:44px;color:#ffebf4;font-size:.9rem;text-decoration:none}
+.sb-atlas-track a strong{text-decoration:underline;text-underline-offset:4px}
+.sb-atlas-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:800px){
+ .sb-page .sb-hero .sb-hero-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+ .sb-atlas{justify-self:stretch;width:100%}
+}
+@media(max-width:370px){.sb-atlas-info{gap:6px;padding-inline:6px}.sb-atlas-visa{font-size:.74rem;padding-inline:7px}.sb-atlas-bar{top:6px;right:6px;left:6px}}
+@media(prefers-reduced-motion:reduce){.sb-atlas.is-motion .atlas-land,.sb-atlas.is-motion .sb-atlas-plane{animation:none}}
+.sb-page .sb-hero .sb-hero-copy h1 em{display:block}
+@media(max-width:650px){
+ .sb-atlas-in-view .sb-page .sb-help{opacity:0;visibility:hidden;pointer-events:none}
+}
