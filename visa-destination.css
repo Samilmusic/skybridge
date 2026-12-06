@@ -1,0 +1,153 @@
+/* Destination-specific editorial art: one small, local decorative SVG per visa. */
+body[data-visa-detail]:not([data-visa-theme])[data-destination="ae"],
+body[data-visa-theme="ae"],
+#visaPortalBody[data-visa-theme="ae"] {
+ --visa-art: url("assets/visa-destination/ae.svg");
+ --visa-land: #203f49;
+}
+body[data-visa-detail]:not([data-visa-theme])[data-destination="om"],
+body[data-visa-theme="om"],
+#visaPortalBody[data-visa-theme="om"] {
+ --visa-art: url("assets/visa-destination/om.svg");
+ --visa-land: #285852;
+}
+body[data-visa-detail]:not([data-visa-theme])[data-destination="tr"],
+body[data-visa-theme="tr"],
+#visaPortalBody[data-visa-theme="tr"] {
+ --visa-art: url("assets/visa-destination/tr.svg");
+ --visa-land: #64394c;
+}
+body[data-visa-detail]:not([data-visa-theme])[data-destination="eu"],
+body[data-visa-theme="eu"],
+#visaPortalBody[data-visa-theme="eu"] {
+ --visa-art: url("assets/visa-destination/eu.svg");
+ --visa-land: #384c79;
+}
+body[data-visa-detail]:not([data-visa-theme])[data-destination="cn"],
+body[data-visa-theme="cn"],
+#visaPortalBody[data-visa-theme="cn"] {
+ --visa-art: url("assets/visa-destination/cn.svg");
+ --visa-land: #762e37;
+}
+body[data-visa-detail]:not([data-visa-theme])[data-destination="az"],
+body[data-visa-theme="az"],
+#visaPortalBody[data-visa-theme="az"] {
+ --visa-art: url("assets/visa-destination/az.svg");
+ --visa-land: #365a73;
+}
+body[data-visa-detail]:not([data-visa-theme])[data-destination="id"],
+body[data-visa-theme="id"],
+#visaPortalBody[data-visa-theme="id"] {
+ --visa-art: url("assets/visa-destination/id.svg");
+ --visa-land: #335952;
+}
+body[data-visa-detail]:not([data-visa-theme])[data-destination="qa"],
+body[data-visa-theme="qa"],
+#visaPortalBody[data-visa-theme="qa"] {
+ --visa-art: url("assets/visa-destination/qa.svg");
+ --visa-land: #64364e;
+}
+body[data-visa-detail]:not([data-visa-theme])[data-destination="ru"],
+body[data-visa-theme="ru"],
+#visaPortalBody[data-visa-theme="ru"] {
+ --visa-art: url("assets/visa-destination/ru.svg");
+ --visa-land: #3b4b6e;
+}
+body[data-visa-detail]:not([data-visa-theme])[data-destination="th"],
+body[data-visa-theme="th"],
+#visaPortalBody[data-visa-theme="th"] {
+ --visa-art: url("assets/visa-destination/th.svg");
+ --visa-land: #32565a;
+}
+
+/* Art has its own space instead of reducing contrast behind text. */
+body[data-visa-detail] .visa-detail-main .visa-detail-intro {
+ background: var(--visa-land, #41152d);
+ border-color: transparent;
+ min-height: 216px;
+ padding-inline-end: min(40%, 460px);
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+}
+body[data-visa-detail] .visa-detail-main .visa-detail-intro::before {
+ inset: 0 0 0 auto;
+ width: min(40%, 460px);
+ background: linear-gradient(90deg, var(--visa-land, #41152d), transparent 23%), var(--visa-art, none) center / cover no-repeat;
+}
+body[data-visa-detail] .visa-detail-main .visa-detail-intro > span,
+body[data-visa-detail] .visa-detail-main .visa-detail-intro > p {
+ color: #fff;
+}
+#visaPortalBody[data-visa-theme] .vp-main,
+body[data-visa-detail] #visaPortalBody .vp-main {
+ background: #fff;
+ backdrop-filter: none;
+ border-top: 3px solid var(--visa-land, #64364e);
+}
+/* Summary and final payment copy are light text, so retain a deep glass surface. */
+body[data-visa-detail] .visa-application-page #visaPortalBody .vp-summary {
+ background: linear-gradient(145deg,var(--visa-land,#64364e),#36192d);
+ border-top: 1px solid #ffffff66;
+}
+#visaPortalBody[data-visa-theme] .vp-summary-photo,
+body[data-visa-detail] #visaPortalBody .vp-summary-photo {
+ background-image: linear-gradient(180deg,#02061700 24%,#020617f5 100%), var(--visa-art, none) !important;
+ background-color: var(--visa-land, #413942);
+ background-position: center;
+ background-size: cover;
+}
+#visaPortalBody[data-visa-theme] .vp-steps .current > span,
+body[data-visa-detail] #visaPortalBody .vp-steps .current > span {
+ background: var(--visa-land, #64364e);
+ color: #fff;
+}
+/* Retain a destination cue on later/resumed steps, including the modal. */
+#visaPortalBody[data-visa-theme]:not([data-step="0"]) .vp-top,
+body:not([data-visa-detail]) #visaPortalBody[data-visa-theme] .vp-top {
+ position: relative;
+ padding-inline-end: clamp(76px, 18vw, 188px);
+}
+#visaPortalBody[data-visa-theme]:not([data-step="0"]) .vp-top::after,
+body:not([data-visa-detail]) #visaPortalBody[data-visa-theme] .vp-top::after {
+ content: "";
+ position: absolute;
+ pointer-events: none;
+ inset: 0 0 auto auto;
+ width: clamp(68px, 16vw, 172px);
+ aspect-ratio: 1.8;
+ border-radius: 9px;
+ background: var(--visa-art, none) center / cover no-repeat;
+}
+body:not([data-visa-detail]) #visaPortalBody[data-visa-theme] .vp-top::after { inset-inline-end: 50px; }
+body:not([data-visa-detail]) #visaPortalBody[data-visa-theme] .vp-top { padding-inline-end: clamp(126px, 24vw, 238px); }
+@media (max-width: 640px) {
+ body[data-visa-detail] .visa-detail-main .visa-detail-intro {
+  min-height: 0;
+  padding-inline-end: clamp(23px, 3.9vw, 51px);
+  padding-block-start: clamp(118px, 35vw, 172px);
+ }
+ body[data-visa-detail] .visa-detail-main .visa-detail-intro::before {
+  inset: 0 0 auto;
+  width: 100%;
+  height: clamp(109px, 32vw, 155px);
+  background: linear-gradient(0deg,var(--visa-land,#41152d), transparent 31%), var(--visa-art, none) 50% 58% / cover no-repeat;
+ }
+ body:not([data-visa-detail]) #visaPortalBody[data-visa-theme] .vp-top {
+  min-height: 52px;
+  flex-wrap: wrap;
+  padding-inline-end: 44px;
+ }
+ body:not([data-visa-detail]) #visaPortalBody[data-visa-theme] .vp-top::after {
+  position: static;
+  display: block;
+  width: 100%;
+  max-height: 90px;
+  aspect-ratio: auto;
+  height: 90px;
+  margin-top: 8px;
+ }
+}
+@media (forced-colors: active) {
+ body[data-visa-detail] .visa-detail-main .visa-detail-intro { border-color: CanvasText; }
+}

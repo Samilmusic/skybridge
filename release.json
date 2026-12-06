@@ -1,8 +1,8 @@
 {
   "assets": {
     "admin.js": "41d82a14028b",
-    "app.js": "a483b60c2127",
-    "brand-logo.css": "bd46c50a30cf",
+    "app.js": "42c865baf37c",
+    "brand-logo.css": "31d2ab31b9d8",
     "burgundy-glass.css": "b0f81891fbdd",
     "config.example.js": "5880128417f3",
     "config.js": "6ce8f946ec9b",
@@ -21,10 +21,13 @@
     "track-visa.js": "f8808dc305c9",
     "travel-atlas.css": "8a61758dd5dd",
     "travel-atlas.js": "09021797f564",
+    "visa-country-picker.css": "8442e0309b97",
+    "visa-country-picker.js": "b19a3fe5cd01",
     "visa-currency.js": "2526d4f523c0",
     "visa-data.js": "4a063456605d",
+    "visa-destination.css": "86b13bca039a",
     "visa-fast.css": "4a6fc3d17dfe",
     "visa-payment.js": "fd32c6a0e028",
-    "visa-portal.js": "5071bd7a352f"
+    "visa-portal.js": "be65c5f13f55"
   }
 }

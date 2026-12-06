@@ -73,6 +73,7 @@ function steps(){
 function field(label,html){return '<label class="vp-field"><span>'+label+'</span>'+html+'</label>'}
 function render(){
  if(!ui.dest)return;
+ themeDestination(ui.dest.code);
  const host=$('#visaPortalBody');if(host)host.dataset.step=String(ui.step);
  const dest=ui.dest,prod=ui.product;
  if(ui.step===0){
@@ -103,6 +104,7 @@ function render(){
  }else if(ui.step===1)renderTravelers();
  else if(ui.step===2)renderDocuments();
  else if(ui.step===3)renderReview();
+ window.SkyBridgeCountryPicker?.enhance(host);
  const close=$('#vpClose');if(close)close.onclick=closePortal;
 }
 function nextView(step){
@@ -133,7 +135,7 @@ function travelerForm(t,i){
  field('Residential address','<input name="address" maxlength="250" value="'+X(t.address||'')+'">')+'</details></section>';
 }
 function saveTravelerEntries(){
- document.querySelectorAll('.vp-traveler').forEach((form,i)=>{const t=ui.travelers[i]||{};form.querySelectorAll('input,select').forEach(el=>{t[el.name]=el.value;});t.date_of_birth=readBirth(t);ui.travelers[i]=t;});
+ document.querySelectorAll('.vp-traveler').forEach((form,i)=>{const t=ui.travelers[i]||{};form.querySelectorAll('input[name],select[name]').forEach(el=>{t[el.name]=el.value;});t.date_of_birth=readBirth(t);ui.travelers[i]=t;});
 }
 function renderTravelers(){
  layout(baseHead('Traveler information','Add every traveler included in this request.')+steps()+
@@ -314,7 +316,7 @@ async function reopenApplication(ref){
  const dest=destByCode(a.destination_country);
  if(!dest)return false;
  layout(baseHead('Loading application…','Checking your documents.'));
- ui.user=user;ui.app=a;ui.step=3;ui.dest=dest;ui.nationality=a.passport_country;ui.residence=a.residence_country;ui.email=a.contact_email;
+ ui.user=user;ui.app=a;ui.step=3;ui.dest=dest;themeDestination(dest.code);ui.nationality=a.passport_country;ui.residence=a.residence_country;ui.email=a.contact_email;
  // The upload slots use the original traveler order, represented by the count.
  ui.travelers=Array.from({length:a.applicant_count},()=>({}));
  const [docs,products]=await Promise.all([
@@ -324,9 +326,14 @@ async function reopenApplication(ref){
  ui.savedFiles=docs.data||[];ui.product=products.find(p=>p.id===a.visa_product_id)||null;
  render();return true;
 }
+function themeDestination(code){
+ if(!/^[a-z]{2}$/.test(code)||!destByCode(code))return;
+ document.body.dataset.visaTheme=code;
+ const host=$('#visaPortalBody');if(host)host.dataset.visaTheme=code;
+}
 async function openPortal(code){
  const dest=destByCode(code);if(!dest){layout(baseHead('Choose a visa destination','This destination is unavailable. Please choose an available service.')+'<p><a class="vp-primary" href="index.html#destinations">View all destinations →</a></p>');return;}
- ui.requestId=crypto.randomUUID();ui.dest=dest;document.title=dest.name+' Visa Assistance | Sky Bridge';const desc=document.querySelector('meta[name=description]');if(desc)desc.content='Compare '+dest.name+' visa assistance, prices and required traveler information.';ui.step=0;ui.product=null;ui.nationality='';ui.residence='';ui.gcc='';ui.purpose='tourism';ui.travelDate='';ui.travelers=[{}];ui.files.clear();ui.savedFiles=[];ui.consent=false;ui.paymentConsent=false;ui.app=null;ui.email='';ui.phone='';
+ ui.requestId=crypto.randomUUID();ui.dest=dest;themeDestination(dest.code);document.title=dest.name+' Visa Assistance | Sky Bridge';const desc=document.querySelector('meta[name=description]');if(desc)desc.content='Compare '+dest.name+' visa assistance, prices and required traveler information.';ui.step=0;ui.product=null;ui.nationality='';ui.residence='';ui.gcc='';ui.purpose='tourism';ui.travelDate='';ui.travelers=[{}];ui.files.clear();ui.savedFiles=[];ui.consent=false;ui.paymentConsent=false;ui.app=null;ui.email='';ui.phone='';
  const params=new URLSearchParams(location.search);ui.nationality=D.countries.some(c=>c.code===params.get('passport'))?params.get('passport'):'';ui.residence=D.countries.some(c=>c.code===params.get('residence'))?params.get('residence'):'';
  const dialog=$('#visaPortalDialog');if(!dialog)return;
  if(!document.body.dataset.visaDetail){window.location.href='visa-'+encodeURIComponent(code)+'.html';return;}layout(baseHead('Loading visa services…','Retrieving the catalogue.'));
