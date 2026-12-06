@@ -61,7 +61,7 @@ function baseHead(title,sub){
  return '<div class="vp-top"><div><span class="vp-kicker">SKY BRIDGE • VISA SERVICES</span><h2>'+title+'</h2><p>'+sub+'</p></div><button type="button" id="vpClose" class="vp-close" aria-label="Close">×</button></div>';
 }
 function steps(){
- return '<div class="vp-steps">'+['Visa','Travelers','Review','Documents'].map((label,i)=>'<div class="'+(i===ui.step?'current':i<ui.step?'done':'')+'"><span>'+(i<ui.step?'✓':i+1)+'</span>'+label+'</div>').join('')+'</div>';
+ return '<div class="vp-steps" role="list" aria-label="Application progress">'+['Visa','Travelers','Review','Documents'].map((label,i)=>'<div role="listitem" '+(i===ui.step?'aria-current="step" ':'')+'class="'+(i===ui.step?'current':i<ui.step?'done':'')+'"><span aria-hidden="true">'+(i<ui.step?'✓':i+1)+'</span>'+label+'</div>').join('')+'</div>';
 }
 function field(label,html){return '<label class="vp-field"><span>'+label+'</span>'+html+'</label>'}
 function render(){
@@ -74,16 +74,16 @@ function render(){
   const p=ui.product;
   layout(baseHead(X(dest.flag+' '+dest.name),'Choose your visa product and enter basic travel details.')+steps()+
   '<div class="vp-layout"><div class="vp-main">'+
-  '<div class="vp-row">'+field('Passport nationality','<select id="vpNationality" required>'+options(ui.nationality)+'</select>')+
+  '<div class="vp-panel-intro"><h3>Travel profile</h3><p>Your passport and residence help us show the relevant options.</p></div><div class="vp-row">'+field('Passport nationality','<select id="vpNationality" required>'+options(ui.nationality)+'</select>')+
   field('Current country of residence','<select id="vpResidence" required>'+options(ui.residence)+'</select>')+'</div>'+
-  (dest.code==='om'?field('Are you a GCC resident?','<select id="vpGCC" required><option value="">Select</option><option value="yes">Yes — GCC resident</option><option value="no">No — non-GCC resident</option></select>'):'')+
+  (dest.code==='om'?field('Are you a GCC resident?','<select id="vpGCC" required><option value="">Choose GCC residency status</option><option value="yes">Yes — GCC resident</option><option value="no">No — non-GCC resident</option></select>'):'')+
   '<div class="vp-hint">'+X(hint())+'</div>'+
   (dest.enquiryOnly?'<p class="vp-warning">Schengen assistance starts with an individual consultation. The indicative consultation fee is not a visa fee. Your consulate, appointment route, documents and final charges will be confirmed before proceeding.</p>':
-  '<h3 class="vp-section-title">Available products</h3><div class="vp-products">'+(filtered.length?filtered.map(v=>'<label class="vp-product '+(v.id===p?.id?'selected':'')+'"><input type="radio" name="vpProduct" value="'+X(v.id)+'" '+(v.id===p?.id?'checked':'')+'><span><b>'+X(v.title)+'</b><small>'+X(v.stay_label)+' · '+X(v.entry_type)+'</small></span><strong>'+fmt(v.price_usd)+'<small class="sb-currency">'+aed(v.price_usd)+'</small></strong></label>').join(''):'<div class="vp-warning">Select your residence status to see available options.</div>')+'</div>')+
-  '<div class="vp-row">'+field('Purpose of travel','<select id="vpPurpose"><option value="tourism">Tourism</option><option value="business">Business</option><option value="family">Family visit</option><option value="other">Other</option></select>')+
+  '<h3 class="vp-section-title">Visa options</h3><div class="vp-products">'+(filtered.length?filtered.map(v=>'<label class="vp-product '+(v.id===p?.id?'selected':'')+'"><input type="radio" name="vpProduct" value="'+X(v.id)+'" '+(v.id===p?.id?'checked':'')+'><span><b>'+X(v.title)+'</b><small>'+X(v.stay_label)+' · '+X(v.entry_type)+'</small></span><strong>'+fmt(v.price_usd)+'<small class="sb-currency">'+aed(v.price_usd)+'</small></strong></label>').join(''):'<div class="vp-hint vp-waiting">'+X(dest.code==='om'&&!ui.gcc?'Choose your GCC residency status above to see the relevant options.':'No matching visa option is shown for the current details.')+'</div>')+'</div>')+
+  '<h3 class="vp-section-title vp-trip-title">Trip details</h3><div class="vp-row">'+field('Purpose of travel','<select id="vpPurpose"><option value="tourism">Tourism</option><option value="business">Business</option><option value="family">Family visit</option><option value="other">Other</option></select>')+
   field('Estimated departure date','<input id="vpTravelDate" type="date">')+'</div>'+
   '<div class="vp-actions"><button id="vpNext" data-label="'+(dest.enquiryOnly?'Request consultation →':'Continue to travelers →')+'" class="vp-primary">'+(dest.enquiryOnly?'Request consultation →':'Continue to travelers →')+'</button></div>'+
-  '<p id="vpFeedback" role="alert"></p></div><aside class="vp-summary"><div class="vp-summary-photo" style="background-image:linear-gradient(transparent,#00211edc),url(&quot;'+X(dest.image)+'&quot;)"><span>'+dest.flag+'</span><strong>'+X(dest.name)+'</strong></div><h4>Order summary</h4><div class="vp-summary-line"><span>Service</span><b>'+X(p?.title||'Select visa')+'</b></div><div class="vp-summary-line"><span>Reference processing</span><b>'+X(dest.process)+'</b></div><div class="vp-summary-line total"><span>Price per traveler</span><b>'+fmt(p?.price_usd||0)+'<small class="sb-currency">'+aed(p?.price_usd||0)+'</small></b></div><p class="vp-small">Indicative prices in USD. AED equivalents use 3.6725 for guidance; your final quote states the payable currency, service fees, government charges and applicable taxes separately. No payment is taken here.</p></aside></div>');
+  '<p id="vpFeedback" role="alert"></p></div><aside class="vp-summary"><div class="vp-summary-photo" style="background-image:linear-gradient(transparent,#00211edc),url(&quot;'+X(dest.image)+'&quot;)"><span>'+dest.flag+'</span><strong>'+X(dest.name)+'</strong></div><h4>Application summary</h4><div class="vp-summary-line"><span>Service</span><b>'+X(p?.title||'Not selected')+'</b></div><div class="vp-summary-line"><span>Reference processing</span><b>'+X(dest.process)+'</b></div><div class="vp-summary-line total"><span>Price per traveler</span>'+(p?'<b>'+fmt(p.price_usd)+'<small class="sb-currency">'+aed(p.price_usd)+'</small></b>':'<strong class="vp-price-pending">Select an option to see the price</strong>')+'</div><p class="vp-small">Indicative prices in USD. AED equivalents use 3.6725 for guidance; your final quote states the payable currency, service fees, government charges and applicable taxes separately. No payment is taken here.</p></aside></div>');
   $('#vpNationality').value=ui.nationality;$('#vpResidence').value=ui.residence;
   if(dest.code==='om')$('#vpGCC').value=ui.gcc;
   $('#vpPurpose').value=ui.purpose;$('#vpTravelDate').value=ui.travelDate;$('#vpTravelDate').min=new Date().toISOString().slice(0,10);
@@ -113,7 +113,7 @@ function saveTravelerEntries(){
 }
 function renderTravelers(){
  layout(baseHead('Traveler information','Add every traveler included in this request.')+steps()+
- '<div class="vp-layout"><div class="vp-main"><div class="vp-row">'+field('Contact email *','<input type="email" required id="vpEmail" maxlength="200" value="'+X(ui.email||'')+'">')+
+ '<div class="vp-layout"><div class="vp-main"><div class="vp-panel-intro"><h3>Contact details</h3><p>Use the email and phone number where we can reach you about this request.</p></div><div class="vp-row">'+field('Contact email *','<input type="email" required id="vpEmail" maxlength="200" value="'+X(ui.email||'')+'">')+
  field('Contact phone *','<input type="tel" required id="vpPhone" maxlength="35" value="'+X(ui.phone||'')+'">')+'</div>'+
  ui.travelers.map(travelerForm).join('')+
  '<button id="vpAddTraveler" class="vp-secondary" type="button">+ Add another traveler</button>'+
@@ -122,7 +122,7 @@ function renderTravelers(){
  $('#vpAddTraveler').onclick=()=>{saveTravelerEntries();ui.email=$('#vpEmail').value;ui.phone=$('#vpPhone').value;if(ui.travelers.length>=10)return showError('Maximum 10 travelers per application.');ui.travelers.push({nationality:ui.nationality});render();};
  document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{saveTravelerEntries();ui.email=$('#vpEmail').value;ui.phone=$('#vpPhone').value;ui.travelers.splice(Number(b.dataset.remove),1);render()});
  $('#vpBack').onclick=()=>{saveTravelerEntries();ui.email=$('#vpEmail').value;ui.phone=$('#vpPhone').value;ui.step=0;render()};
- $('#vpNext').onclick=()=>{saveTravelerEntries();ui.email=$('#vpEmail').value.trim();ui.phone=$('#vpPhone').value.trim();if(!ui.email||!ui.phone||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ui.email))return showError('Enter a valid contact email and phone number.');for(let i=0;i<ui.travelers.length;i++){const t=ui.travelers[i];if(!t.first_name.trim()||!t.last_name.trim()||!t.nationality||!t.date_of_birth||t.date_of_birth>new Date().toISOString().slice(0,10))return showError('Complete all required fields for traveler '+(i+1));}ui.step=2;render()};
+ $('#vpNext').onclick=()=>{saveTravelerEntries();ui.email=$('#vpEmail').value.trim();ui.phone=$('#vpPhone').value.trim();if(!ui.email||!ui.phone||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ui.email))return showError('Enter a valid contact email and phone number.');for(let i=0;i<ui.travelers.length;i++){const t=ui.travelers[i];if(!String(t.first_name||'').trim()||!String(t.last_name||'').trim()||!t.nationality||!t.date_of_birth||t.date_of_birth>new Date().toISOString().slice(0,10))return showError('Complete all required fields for traveler '+(i+1));}ui.step=2;render()};
 }
 function renderReview(){
  const total=Number(ui.product.price_usd)*ui.travelers.length;
