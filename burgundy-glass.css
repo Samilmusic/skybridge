@@ -419,3 +419,15 @@ body .sb-content :is(.sb-card,.sb-demo),
 body .sb-content :is(.sb-card,.sb-demo) :is(h2,h3,h4,strong){color:#36152a}
 body .sb-content :is(.sb-card,.sb-demo) :is(p,li,small){color:#603c50}
 body .sb-content :is(.sb-card,.sb-demo) a{color:#762448;text-decoration:underline;text-underline-offset:.2em}
+
+/* Mobile: WhatsApp is in the footer; don't float a second button over content. */
+@media(max-width:900px){
+ .sb-help{display:none!important}
+}
+@media(max-height:640px){
+ .sb-mobile-menu{max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain}
+}
+@media(max-width:650px){
+ .sb-site-header{background:linear-gradient(125deg,#6a264bf2,#361328f5)}
+ .sb-site-header .sb-header-actions :is(.sb-account,.sb-menu-toggle){min-height:44px}
+}
