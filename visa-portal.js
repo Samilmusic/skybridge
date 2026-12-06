@@ -310,9 +310,9 @@ function consultation(){
 async function reopenApplication(ref){
  if(!db||!/^SB-[A-F0-9]{12}$/.test(ref))return false;
  const {data:{user}}=await db.auth.getUser();
- if(!user){layout(baseHead('Sign in to view your application','Open your account to check payment and documents.')+'<p><a class="vp-primary" href="index.html?portal=open">Sign in →</a></p>');return true}
+ if(!user){layout(baseHead('Sign in to view your application','Open your account to check payment and documents.')+'<p><a class="vp-primary" href="account.html">Sign in →</a></p>');return true}
  const {data:a,error}=await db.from('visa_applications').select('id,reference,status,payment_status,destination_country,visa_product_id,passport_country,residence_country,contact_email,price_usd,applicant_count').eq('reference',ref).eq('user_id',user.id).maybeSingle();
- if(error||!a){layout(baseHead('Application unavailable','This application could not be found in your account.')+'<p><a href="index.html?portal=open">My applications</a></p>');return true}
+ if(error||!a){layout(baseHead('Application unavailable','This application could not be found in your account.')+'<p><a href="account.html">My applications</a></p>');return true}
  const dest=destByCode(a.destination_country);
  if(!dest)return false;
  layout(baseHead('Loading application…','Checking your documents.'));
@@ -332,7 +332,7 @@ function themeDestination(code){
  const host=$('#visaPortalBody');if(host)host.dataset.visaTheme=code;
 }
 async function openPortal(code){
- const dest=destByCode(code);if(!dest){layout(baseHead('Choose a visa destination','This destination is unavailable. Please choose an available service.')+'<p><a class="vp-primary" href="index.html#destinations">View all destinations →</a></p>');return;}
+ const dest=destByCode(code);if(!dest){layout(baseHead('Choose a visa destination','This destination is unavailable. Please choose an available service.')+'<p><a class="vp-primary" href="visas.html#destinations">View all destinations →</a></p>');return;}
  ui.requestId=crypto.randomUUID();ui.dest=dest;themeDestination(dest.code);document.title=dest.name+' Visa Assistance | Sky Bridge';const desc=document.querySelector('meta[name=description]');if(desc)desc.content='Compare '+dest.name+' visa assistance, prices and required traveler information.';ui.step=0;ui.product=null;ui.nationality='';ui.residence='';ui.gcc='';ui.purpose='tourism';ui.travelDate='';ui.travelers=[{}];ui.files.clear();ui.savedFiles=[];ui.consent=false;ui.paymentConsent=false;ui.app=null;ui.email='';ui.phone='';
  const params=new URLSearchParams(location.search);ui.nationality=D.countries.some(c=>c.code===params.get('passport'))?params.get('passport'):'';ui.residence=D.countries.some(c=>c.code===params.get('residence'))?params.get('residence'):'';
  const dialog=$('#visaPortalDialog');if(!dialog)return;
@@ -341,7 +341,7 @@ async function openPortal(code){
  if(!ui.products.length&&!dest.enquiryOnly){layout(baseHead('Services temporarily unavailable','The visa price catalogue cannot be loaded. Please try again later.'));$('#vpClose').onclick=closePortal;return}
  render();
 }
-function closePortal(){if(document.body.dataset.visaDetail){window.location.href='index.html#destinations';return;}const d=$('#visaPortalDialog');if(d?.open)d.close();}
+function closePortal(){if(document.body.dataset.visaDetail){window.location.href='visas.html#destinations';return;}const d=$('#visaPortalDialog');if(d?.open)d.close();}
 async function cards(){
  const holder=$('#destinationCards');if(!holder)return;let all;try{all=await loadCatalog();}catch{catalogError(holder,cards);return;}
  holder.innerHTML=D.destinations.map(d=>{
@@ -354,7 +354,7 @@ async function cards(){
 }
 document.addEventListener('DOMContentLoaded',()=>{
  const dialog=$('#visaPortalDialog');if(!dialog)return;
- if(document.body.dataset.visaDetail){const params=new URLSearchParams(location.search), code=params.get('destination')||document.body.dataset.destination, ref=params.get('application');if(ref&&/^SB-[A-F0-9]{12}$/.test(ref)){reopenApplication(ref).catch(()=>layout(baseHead('Application unavailable','Please return to My applications and try again.')));}else if(code)openPortal(code);else layout(baseHead('Choose a visa destination','Select a destination from the visa catalogue.')+'<p><a class="vp-primary" href="index.html#destinations">View all destinations →</a></p>');}else dialog.addEventListener('click',e=>{if(e.target===dialog)closePortal();});
+ if(document.body.dataset.visaDetail){const params=new URLSearchParams(location.search), code=params.get('destination')||document.body.dataset.destination, ref=params.get('application');if(ref&&/^SB-[A-F0-9]{12}$/.test(ref)){reopenApplication(ref).catch(()=>layout(baseHead('Application unavailable','Please return to My applications and try again.')));}else if(code)openPortal(code);else layout(baseHead('Choose a visa destination','Select a destination from the visa catalogue.')+'<p><a class="vp-primary" href="visas.html#destinations">View all destinations →</a></p>');}else dialog.addEventListener('click',e=>{if(e.target===dialog)closePortal();});
  cards();
  const hero=$('#visaForm');if(hero){
  $('#passport').innerHTML=options();$('#residency').innerHTML=options();

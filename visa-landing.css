@@ -1,0 +1,97 @@
+/* Public visa landing: print-like travel typography, varied scenery, restrained glass. */
+.vld-page{--vld-ink:#311527;--vld-muted:#614456;--vld-border:#ddbdcf;--vld-wine:#391a32;--vld-cream:#fff5f5;background:radial-gradient(130% 42% at 10% 0%,#fbf0f1,#efdae5 74%,transparent),#f8eef3;color:var(--vld-ink)}
+.vld-page main{width:min(1320px,calc(100% - 48px));margin:auto}
+.vld-page :is(a,button,input,summary):focus-visible{outline:3px solid #9b3d73;outline-offset:4px}
+.vld-page [hidden]{display:none!important}
+.vld-hero{
+ margin:20px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;
+ overflow:hidden;border-radius:28px;min-height:485px;background:linear-gradient(139deg,#35162c,#562642 78%);border:1px solid #bf86a8;
+ box-shadow:inset 0 1px 0 #fff4,0 18px 43px #54293c26;color:#fff5fa
+}
+.vld-hero-copy{align-self:center;min-width:0;padding:clamp(32px,5vw,72px) clamp(28px,5.2vw,74px)}
+.vld-kicker{display:inline-flex;gap:6px;align-items:center;color:#7a3b59;font:780 .67rem/1.3 system-ui,sans-serif;letter-spacing:.15em}
+.vld-hero .vld-kicker{color:#ffd8e9}
+.vld-hero h1,.vld-page main h2{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.046em;font-weight:550;line-height:1.03}
+.vld-hero h1{font-size:clamp(2.85rem,6.15vw,6rem);margin:.23em 0 .19em;color:#fff8fa}
+.vld-hero-copy>p{max-width:38ch;font-size:1.015rem;line-height:1.63;color:#fae3ef;margin:0 0 18px}
+.vld-actions{display:flex;flex-wrap:wrap;gap:9px;margin:19px 0 0}
+.vld-action{
+ display:inline-flex;justify-content:space-between;align-items:center;gap:10px;min-height:49px;border-radius:12px;
+ border:1px solid #fff1 ;padding:10px 14px;text-decoration:none;font:730 .89rem/1.28 system-ui,sans-serif
+}
+.vld-action-primary{background:linear-gradient(145deg,#fff6fb,#f2cede 93%);color:#471c37;border-color:#fff1f7;box-shadow:inset 0 1px 0 white,0 5px 18px #27111f29}
+.vld-action-primary:hover{background:#fff5f9;color:#37172a}
+.vld-action-line{color:#fff8fb;background:#fff1;border-color:#f5bfd48c}
+.vld-action-line:hover{background:#fff3;color:#fff}
+.vld-track{margin:15px 0 0!important;font-size:.92rem!important}
+.vld-track a{color:#ffe7f2;text-underline-offset:4px}
+.vld-hero-world,.vld-europe-photo{position:relative;margin:0;min-width:0;min-height:0;overflow:hidden;background:#7f5d77}
+.vld-hero-world img,.vld-europe-photo img,.vld-card-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.vld-hero-world img,.vld-europe-photo img{position:absolute;inset:0}
+.vld-hero-world::after,.vld-europe-photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 62%,#29142799)}
+.vld-hero-world figcaption,.vld-europe-photo figcaption{
+ position:absolute;z-index:1;bottom:18px;left:17px;max-width:90%;padding:10px 13px;border:1px solid #fff7;
+ border-radius:12px;background:#301b36bb;color:#fff7fb;line-height:1.25;
+ -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)
+}
+.vld-hero-world figcaption span,.vld-europe-photo figcaption{font:750 .66rem/1.3 system-ui,sans-serif;letter-spacing:.12em}
+.vld-hero-world figcaption strong{display:block;font-size:.96rem;margin-top:4px}
+.vld-europe{margin:clamp(28px,6vw,74px) 0 0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);overflow:hidden;border-radius:25px;background:#fff8fc;border:1px solid #ddc0d0;box-shadow:0 10px 32px #56344317}
+.vld-europe-copy{padding:clamp(23px,4vw,52px)}
+.vld-page main h2{font-size:clamp(2rem,4.4vw,4rem);margin:.23em 0 .27em;color:var(--vld-ink)}
+.vld-europe p,.vld-section-head p{max-width:60ch;color:var(--vld-muted);line-height:1.6;margin:0}
+.vld-route-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.vld-route-list li{position:relative;padding-left:19px;line-height:1.42;color:#47283d;font-weight:590}
+.vld-route-list li::before{content:"";position:absolute;left:1px;top:.57em;width:6px;height:6px;border-radius:2px;transform:rotate(45deg);background:#a15a80}
+.vld-europe .vld-action-primary{background:#5e284e;color:#fff3fa;border-color:#784167}
+.vld-europe .vld-action-primary:hover{background:#763761}
+.vld-narrow{margin-top:13px!important;font-size:.83rem;line-height:1.5!important}
+.vld-narrow a,.vld-card-link,.vld-faq a,.vld-empty a{color:#742f5b;text-underline-offset:4px}
+.vld-catalogue,.vld-steps,.vld-faq{margin-top:clamp(34px,6vw,79px)}
+.vld-page #schengen,.vld-page #destinations{scroll-margin-top:109px}
+.vld-section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.42fr);align-items:end;gap:16px;margin-bottom:18px}
+.vld-search-panel{border:1px solid #dabbcf;background:#fff8fc;border-radius:14px;padding:11px 12px}
+.vld-search-panel label{display:block;color:#4b293f;font-size:.86rem;font-weight:750;margin:0 0 5px}
+.vld-search-control{display:flex;gap:6px;align-items:center}
+.vld-search-control input{width:100%;min-width:0;min-height:44px;padding:8px 9px;border-radius:8px;border:1px solid #b98fa9;background:white;color:#361a30;font:500 1rem system-ui,sans-serif}
+.vld-search-control button{min-height:44px;padding:7px 9px;background:#f6e6ef;color:#572843;border:1px solid #c89cb7;border-radius:8px;cursor:pointer}
+.vld-search-panel p{font-size:.81rem;margin:4px 0 0}
+.vld-destination-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,24px)}
+.vld-card{min-width:0;display:flex;flex-direction:column;background:linear-gradient(145deg,#fff8fb,#faecf4);border:1px solid #dbc0d1;border-radius:17px;overflow:hidden;box-shadow:0 5px 13px #58234413}
+.vld-card-image{display:block;position:relative;overflow:hidden;aspect-ratio:1.65;background:#8d728a}
+.vld-card-image::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#2013265e,transparent 34%)}
+.vld-stamp{position:absolute;z-index:1;bottom:9px;left:10px;border-radius:7px;border:1px solid #fff7;background:#301b35d4;color:#fff5fa;padding:6px 8px;font:750 .63rem/1.2 system-ui,sans-serif;letter-spacing:.11em}
+.vld-card-body{padding:clamp(13px,2vw,21px);flex:1;display:flex;flex-direction:column;min-width:0}
+.vld-card-body h3{margin:4px 0 5px;font-size:clamp(1.12rem,2vw,1.56rem);line-height:1.15;letter-spacing:-.03em}
+.vld-card-body p{margin:0;color:#66465d;line-height:1.48;font-size:.94rem}
+.vld-card-body .vld-card-label{color:#794561;font:730 .71rem/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.vld-card-link{display:inline-flex;width:max-content;max-width:100%;align-items:center;gap:8px;min-height:44px;margin:5px 0 0;font-weight:740;font-size:.92rem}
+.vld-card-body p:not(.vld-card-label){flex:1}
+.vld-empty{padding:15px;border:1px dashed #aa7f9d;border-radius:11px}
+.vld-steps,.vld-faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;align-items:start;border-top:1px solid #d4b2c6;padding-top:25px}
+.vld-steps ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0;padding:0}
+.vld-steps li{background:#fff7fb;border:1px solid #ddc0d0;border-radius:12px;padding:12px;min-width:0}
+.vld-steps li span{display:block;color:#844769;font-size:.8rem;margin-bottom:7px}
+.vld-steps li strong{color:#35182d}
+.vld-steps li p,.vld-faq p{margin:5px 0 0;color:#614459;line-height:1.5;font-size:.91rem}
+.vld-faq{margin-bottom:clamp(40px,7vw,98px)}
+.vld-faq details{background:#fff8fb;border:1px solid #ddc0d0;border-radius:12px;padding:11px 14px;margin:0 0 8px}
+.vld-faq summary{cursor:pointer;font-weight:720;line-height:1.4;padding:4px 0}
+.vld-photo-credit{margin:13px 0 0;color:#6a4a61;font-size:.8rem}
+.vld-photo-credit a{color:#752a56;text-underline-offset:3px}
+@media(max-width:930px){.vld-hero{min-height:410px}.vld-destination-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+ .vld-page main{width:calc(100% - 24px)}
+ .vld-hero,.vld-europe,.vld-section-head,.vld-steps,.vld-faq{grid-template-columns:minmax(0,1fr)}
+ .vld-hero{min-height:0;margin-top:12px;border-radius:20px}
+ .vld-hero-copy{padding:25px 18px}
+ .vld-hero-world{min-height:220px;aspect-ratio:1.48}
+ .vld-europe-photo{min-height:210px;aspect-ratio:1.57}
+ .vld-europe,.vld-europe-copy{border-radius:18px}
+ .vld-hero h1{font-size:clamp(2.6rem,12vw,4.1rem)}
+ .vld-hero-copy .vld-actions{display:grid}
+ .vld-steps ol{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:430px){.vld-destination-grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.vld-page{scroll-behavior:auto}}
+.vld-card-credit{align-self:start;color:#74405f;font-size:.75rem;line-height:1.3;padding-top:5px;text-underline-offset:3px}

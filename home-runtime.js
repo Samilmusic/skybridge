@@ -71,39 +71,9 @@ async function loadPrices(host,amounts){
   window.SkyBridgeCurrency?.render(host);
  }catch{/* The destination details page can still be opened for the live quote. */}
 }
-function account(){
- const open=$('portalOpen'),close=$('portalClose'),dialog=$('portalDialog'),content=$('portalContent');
- if(!open||!dialog||!content)return;
- let active;
- const launch=()=>{
-  if(active)return;
-  open.setAttribute('aria-busy','true');
-  const original=open.innerHTML;
-  open.textContent='Opening…';
-  active=Promise.resolve().then(async()=>{
-   try{
-    if(!cfg.supabaseUrl||!cfg.supabaseAnonKey)throw Error('Account unavailable');
-    if(!window.SkyBridgeDB){
-     if(!window.supabase)await script('sdk');
-     window.SkyBridgeDB=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
-    }
-    await script('account');
-    if(open.onclick===launch)throw Error('Account unavailable');
-    if(!dialog.open)open.click();
-   }catch{
-    const heading=node('h2','Account service unavailable');
-    const message=node('p','Could not open your account. Try again or contact Sky Bridge.');
-    const a=node('a','Contact Sky Bridge','cp-btn');a.href='index.html#contact';
-    content.replaceChildren(heading,message,a);
-    if(close)close.onclick=()=>dialog.close();
-    if(!dialog.open)dialog.showModal();
-   }finally{
-    active=null;open.removeAttribute('aria-busy');open.innerHTML=original;
-   }
-  });
- };
- open.onclick=launch;
- if(new URLSearchParams(location.search).get('portal')==='open')launch();
+if(new URLSearchParams(location.search).get('portal')==='open'){
+ location.replace('account.html');
+ return;
 }
-destinations();account();
+destinations();
 })();

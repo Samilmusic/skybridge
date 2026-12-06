@@ -1,7 +1,7 @@
 {
   "assets": {
     "admin.js": "41d82a14028b",
-    "app.js": "a483b60c2127",
+    "app.js": "2bfde3acf46c",
     "brand-logo.css": "bd46c50a30cf",
     "burgundy-glass.css": "b0f81891fbdd",
     "config.example.js": "5880128417f3",
@@ -11,9 +11,9 @@
     "fun-admin.js": "07015cc98cfe",
     "fun.js": "534e8e064b3b",
     "home-actions.css": "e3b323f82089",
-    "home-runtime.js": "e3de8c8d48a9",
+    "home-runtime.js": "4b27eb086e78",
     "motion.js": "95e40d467fd7",
-    "portal.css": "fcc44d56811b",
+    "portal.css": "43ef90658fcb",
     "shared.css": "634c61793e42",
     "shared.js": "dd18fa621cce",
     "sky-admin.css": "736c5c2109f7",
@@ -24,10 +24,12 @@
     "visa-country-picker.css": "8442e0309b97",
     "visa-country-picker.js": "b19a3fe5cd01",
     "visa-currency.js": "2526d4f523c0",
-    "visa-data.js": "4a063456605d",
+    "visa-data.js": "e02aa893a152",
     "visa-destination.css": "86b13bca039a",
     "visa-fast.css": "4a6fc3d17dfe",
+    "visa-landing.css": "6f57c52a7a6a",
+    "visa-landing.js": "c3c430d6ba58",
     "visa-payment.js": "fd32c6a0e028",
-    "visa-portal.js": "be65c5f13f55"
+    "visa-portal.js": "96bea8ab3805"
   }
 }

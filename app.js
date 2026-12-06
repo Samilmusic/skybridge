@@ -11,7 +11,6 @@ const icons={
  spark:'<path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9zM20 3v4m-2-2h4"/>',
  arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',
  track:'<circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/>',
- close:'<path d="m6 6 12 12M18 6 6 18"/>',
 };
 const ico=name=>'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>';
 const status={
@@ -31,7 +30,7 @@ function notify(text,err=false){
  const e=$('#appNotice');
  if(e){e.textContent=text;e.dataset.error=err?'true':'false';}
 }
-function valid(request){return request===state.generation&&!!$('#portalDialog')?.open;}
+function valid(request){return request===state.generation&&!!$('.cp-page #portalContent');}
 function nav(view){
  return '<nav class="cp-nav" aria-label="Customer portal navigation">'+
  '<button type="button" class="cp-nav-item" data-cp-view="overview" '+(view==='overview'?'aria-current="page"':'')+'>'+ico('home')+'<span>Overview</span></button>'+
@@ -91,6 +90,15 @@ function appCard(a){
  '<a href="visa-detail.html?application='+code+'">'+(a.status==='documents_required'?'Upload documents':'Application &amp; documents')+'</a>'+
  (pay?'<a class="cp-pay-link" href="payment-return.html?application='+code+'">'+pay+'</a>':'')+'</div></article>';
 }
+function viewFromUrl(){
+ return new URLSearchParams(location.search).get('view')==='visas'?'visas':'overview';
+}
+function setDashboardView(view){
+ const url=new URL(location.href);
+ if(view==='visas')url.searchParams.set('view','visas');else url.searchParams.delete('view');
+ if(url.href!==location.href)history.pushState(null,'',url);
+ viewDashboard(view,true);
+}
 function viewDashboard(view=state.view,focus=false){
  const host=$('#portalContent');
  if(!host||!state.user)return;
@@ -111,12 +119,8 @@ function viewDashboard(view=state.view,focus=false){
  '</header>'+(items||'<div class="cp-empty"><span class="cp-icon">'+ico('visa')+'</span><h3>No applications yet</h3><p>Your visa applications and updates will appear here.</p><button type="button" class="cp-btn cp-primary" data-cp-apply>Choose a destination '+ico('arrow')+'</button></div>')+
  (all&&items?'<button type="button" class="cp-btn cp-primary cp-new" data-cp-apply>Start another application '+ico('arrow')+'</button>':'')+
  '</section><p id="appNotice" role="status"></p></div>'+nav(view)+'</div>';
- host.querySelectorAll('[data-cp-view]').forEach(b=>b.onclick=()=>viewDashboard(b.dataset.cpView,true));
- host.querySelectorAll('[data-cp-apply]').forEach(b=>b.onclick=()=>{
-  $('#portalDialog')?.close();const section=$('#destinations');if(!section)return;
-  section.tabIndex=-1;section.focus({preventScroll:true});
-  section.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
- });
+ host.querySelectorAll('[data-cp-view]').forEach(b=>b.onclick=()=>setDashboardView(b.dataset.cpView));
+ host.querySelectorAll('[data-cp-apply]').forEach(b=>b.onclick=()=>location.assign('visas.html#destinations'));
  $('#logoutBtn').onclick=async()=>{
   const generation=++state.generation;
   state.user=null;state.cases=[];
@@ -125,7 +129,7 @@ function viewDashboard(view=state.view,focus=false){
   catch{if(valid(generation)){renderSignIn();notify('Sign-out could not complete. Close this browser on a shared device.',true);}return;}
   if(valid(generation))renderSignIn();
  };
- if(focus){const title=$('#cpPageTitle');title?.focus({preventScroll:true});host.scrollTop=0;}
+ if(focus){const title=$('#cpPageTitle');title?.focus({preventScroll:true});window.scrollTo(0,0);}
 }
 async function loadPortal(){
  const host=$('#portalContent');
@@ -149,28 +153,25 @@ async function loadPortal(){
  }
 }
 function startCustomerPortal(){
- const open=$('#portalOpen'),close=$('#portalClose'),dialog=$('#portalDialog'),host=$('#portalContent');
- if(!open||!dialog||!host)return;
- const shellHeader=dialog.firstElementChild;
- if(shellHeader){
-  shellHeader.classList.add('cp-top');
-  const title=$('strong',shellHeader);if(title)title.innerHTML='<img src="assets/skybridge-wordmark.webp" width="640" height="129" alt="Sky Bridge FZE LLC" class="cp-wordmark">';
- }
- if(close){close.classList.add('cp-close');close.innerHTML=ico('close');close.setAttribute('aria-label','Close customer portal');close.onclick=()=>dialog.close();}
- host.style.removeProperty('margin-top');
- const show=()=>{
-  if(dialog.open)return;
-  state.view='overview';dialog.showModal();document.body.classList.add('cp-portal-open');void loadPortal();
- };
- open.onclick=show;
- if(new URLSearchParams(location.search).get('portal')==='open')show();
- dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
- dialog.addEventListener('close',()=>{
+ const host=$('.cp-page #portalContent');
+ if(!host)return;
+ const clear=()=>{
   ++state.generation;state.user=null;state.cases=[];
-  document.body.classList.remove('cp-portal-open');host.replaceChildren();
+ };
+ const refresh=()=>{
+  state.view=viewFromUrl();void loadPortal();
+ };
+ refresh();
+ window.addEventListener('popstate',()=>{if(state.user)viewDashboard(viewFromUrl(),true);});
+ window.addEventListener('pagehide',event=>{
+  clear();
+  if(event.persisted)host.replaceChildren();
  });
+ window.addEventListener('pageshow',event=>{if(event.persisted)refresh();});
  api?.auth.onAuthStateChange(event=>{
-  if(event==='SIGNED_OUT'&&dialog.open){++state.generation;state.user=null;state.cases=[];renderSignIn();}
+  if(event==='SIGNED_OUT'){
+   clear();renderSignIn();
+  }
  });
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startCustomerPortal,{once:true});else startCustomerPortal();
