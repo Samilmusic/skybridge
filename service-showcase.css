@@ -16,7 +16,6 @@
 .sb-show-scene[data-show-scene=business]{--cue:#c1dfff;--lens:#211d40}
 .sb-show-art{isolation:isolate;position:relative;height:clamp(200px,24vw,338px);overflow:hidden;background:radial-gradient(ellipse at 72% 29%,#6a4560,var(--lens) 73%)}
 .sb-show-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 54%}
-[data-show-scene=experience] .sb-show-art img{object-position:center 39%}
 [data-show-scene=travel] .sb-show-art img{object-position:center 45%}
 .sb-show-art::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(170deg,#1d0b2180,transparent 45%),linear-gradient(0deg,#1c101c97,transparent 46%);pointer-events:none}
 .sb-show-scene-label,.sb-show-symbol{z-index:2;position:absolute;margin:0}
@@ -24,12 +23,6 @@
 .sb-show-scene-label span{color:var(--cue);font-variant-numeric:tabular-nums}
 .sb-show-symbol{display:inline-flex;align-items:center;gap:8px;bottom:15px;right:16px;padding:8px 10px;color:#fff7fc;background:linear-gradient(135deg,#340f2de8,#150c27e6);border:1px solid #fff4;border-radius:12px;box-shadow:0 7px 24px #18091d70;font-size:.75rem;font-weight:700}
 .sb-show-symbol svg{width:23px;height:23px;color:var(--cue);flex:none}
-.sb-show-map{position:absolute;inset:0;color:var(--cue);z-index:2;pointer-events:none;opacity:.88}
-.sb-show-map svg{width:100%;height:100%;overflow:visible}
-.sb-show-map circle{fill:currentColor;stroke:#170f24;stroke-width:1.3}
-.sb-show-route{stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-dasharray:2 6;vector-effect:non-scaling-stroke}
-.sb-show-scene[data-show-scene=business] .sb-show-map svg{transform:scaleX(-1)}
-.sb-show-scene[data-show-scene=experience] .sb-show-map svg{transform:rotate(-12deg) scale(1.1)}
 .sb-show-info{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:9px 15px;align-items:center;min-height:103px;padding:13px 15px 14px;background:linear-gradient(110deg,#492138,#31182c)}
 .sb-show-info h2{font:700 clamp(1.16rem,2.15vw,1.75rem)/1.08 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.035em;margin:0;color:#fff4fa}
 .sb-show-info p{margin:6px 0 0;color:#eed8e5;font-size:.84rem;line-height:1.42}
@@ -42,10 +35,8 @@
 .sb-show-nav button[aria-pressed=true]{color:#2c1024;background:linear-gradient(140deg,#ffeef6,#e9adc9);border-color:#ffd7ec;box-shadow:inset 0 1px 0 white}
 .sb-show-nav :is(button,a):hover{border-color:#ffd7ec}
 .sb-show :is(a,button):focus-visible,.sb-show-track:focus-visible{outline:2px solid #ffe3a7;outline-offset:2px}
-.sb-show[data-ready] .sb-show-scene:not([hidden]) .sb-show-route{animation:sbShowDash 3.8s linear both}
 .sb-show[data-ready] .sb-show-art img{animation:sbShowPan 3.6s cubic-bezier(.23,.65,.25,1) both}
 .sb-show[data-ready] .sb-show-symbol{animation:sbShowLand .55s .11s cubic-bezier(.2,.8,.25,1) both}
-@keyframes sbShowDash{to{stroke-dashoffset:-80}}
 @keyframes sbShowPan{from{transform:scale(1.14) translate3d(-1.5%,1%,0)}to{transform:scale(1.02) translate3d(0,0,0)}}
 @keyframes sbShowLand{from{opacity:0;transform:translateY(12px) scale(.95)}to{opacity:1;transform:none}}
 .sb-show-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -79,11 +70,9 @@
 .sb-show-prop{position:absolute;z-index:2;pointer-events:none;left:clamp(6px,6%,29px);bottom:clamp(2px,5%,20px);width:clamp(98px,30%,185px);color:var(--cue);filter:drop-shadow(0 2px 6px #190c24);opacity:.94}
 .sb-show-prop svg{width:100%;height:auto;display:block;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linejoin:round;stroke-linecap:round;overflow:visible}
 .sb-show[data-ready] [data-show-scene=visa] .sb-show-prop{animation:sbShowStamp .46s .1s cubic-bezier(.22,.8,.3,1) both}
-.sb-show[data-ready] [data-show-scene=experience] .sb-show-prop-accent{animation:sbShowSpark 1.8s .28s ease-in-out both}
 .sb-show[data-ready] [data-show-scene=travel] .sb-show-prop-accent{animation:sbShowPin .75s cubic-bezier(.17,.88,.37,1.12) both}
 .sb-show[data-ready] [data-show-scene=business] .sb-show-prop-accent{transform-origin:50% 73px;animation:sbShowChart .9s .18s cubic-bezier(.2,.7,.23,1) both}
 @keyframes sbShowStamp{from{opacity:0;transform:scale(1.55) rotate(-17deg)}to{opacity:.94;transform:scale(1) rotate(-5deg)}}
-@keyframes sbShowSpark{0%,50%{opacity:.35}32%,75%,100%{opacity:1}}
 @keyframes sbShowPin{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
 @keyframes sbShowChart{from{transform:scaleY(.15);opacity:.45}to{transform:scaleY(1);opacity:1}}
 /* Put the four doors before the moving panel, so they are visible at first glance. */
@@ -96,3 +85,28 @@
 .sb-show[data-ready] .sb-show-scene:not([hidden]) .sb-show-info>div{animation:sbShowCopy .38s .07s ease-out both}
 @keyframes sbShowScene{from{opacity:.25}to{opacity:1}}
 @keyframes sbShowCopy{from{opacity:.25;transform:translate3d(0,7px,0)}to{opacity:1;transform:none}}
+
+/* Full-bleed photographs do the storytelling. No drawn flight path on any chapter. */
+.sb-show-reel,.sb-show-shot{position:absolute;inset:0;margin:0;overflow:hidden}
+.sb-show-shot{background:#28162f}
+.sb-show-shot figcaption{position:absolute;left:12px;bottom:11px;z-index:2;color:#fff7fb;background:#230f23eb;border:1px solid #ffe0ee69;border-radius:9px;padding:5px 9px;font-size:.83rem;font-weight:750;line-height:1.26;box-shadow:0 3px 12px #1d0a2666}
+.sb-show-shot small{display:block;color:#f5d1e2;font-size:.7rem;font-weight:550;margin-top:2px}
+.sb-show-art .sb-shot-concert img{object-position:center 58%}
+.sb-show-art .sb-shot-safari img{object-position:center 53%}
+.sb-show-art .sb-shot-aquarium img{object-position:62% 56%}
+.sb-show-shot:not(:first-child){opacity:0}
+.sb-show[data-ready] .sb-show-scene:not([hidden]) .sb-show-shot img{animation:sbShowReelPush 2.4s ease-out both}
+.sb-show[data-ready] .sb-show-scene:not([hidden]) .sb-shot-safari{animation:sbShowReelReveal .45s 1.95s ease-out both}
+.sb-show[data-ready] .sb-show-scene:not([hidden]) .sb-shot-aquarium{animation:sbShowReelReveal .45s 3.95s ease-out both}
+.sb-show[data-ready] .sb-show-scene:not([hidden]) .sb-shot-safari img{animation-delay:1.95s}
+.sb-show[data-ready] .sb-show-scene:not([hidden]) .sb-shot-aquarium img{animation-delay:3.95s}
+.sb-show-credit{white-space:nowrap;color:#f6d8e7;font-size:.72rem;text-decoration:underline;text-underline-offset:2px}
+@keyframes sbShowReelPush{from{transform:scale(1.025)}to{transform:scale(1.1)}}
+@keyframes sbShowReelReveal{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .sb-show-reel{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr;gap:2px}
+ .sb-show-shot{position:relative;inset:auto;opacity:1!important}
+ .sb-shot-concert{grid-row:1/-1}
+ .sb-show-shot figcaption{left:5px;bottom:5px;font-size:.69rem;padding:4px 6px}
+ .sb-show-shot small{display:none}
+}

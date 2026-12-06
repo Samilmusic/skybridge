@@ -18,9 +18,9 @@
  };
  const focusedLink=()=>{
   const target=document.activeElement;
-  return !!target?.closest('.sb-show-cta')&&root.contains(target)&&target.matches(':focus-visible');
+  return !!target?.closest('.sb-show-info a')&&root.contains(target)&&target.matches(':focus-visible');
  };
- const schedule=(delay=dwell)=>{
+ const schedule=(delay=scenes[current].dataset.showScene==='experience'?6450:dwell)=>{
   clearTimeout(timer);
   if(reduced.matches||!onscreen||document.hidden||focusedLink())return;
   timer=setTimeout(()=>{
@@ -50,7 +50,7 @@
   });
  });
  root.addEventListener('focusin',()=>{if(focusedLink())clearTimeout(timer)});
- root.addEventListener('focusout',e=>{if(e.target.matches('.sb-show-cta'))queueMicrotask(()=>schedule())});
+ root.addEventListener('focusout',e=>{if(e.target.matches('.sb-show-info a'))queueMicrotask(()=>schedule())});
  document.addEventListener('visibilitychange',()=>schedule());
  window.addEventListener('pageshow',e=>{if(e.persisted)schedule()});
  reduced.addEventListener?.('change',()=>schedule());
@@ -59,7 +59,7 @@
    const next=entry.isIntersecting;
    if(onscreen===next)return;
    onscreen=next;
-   schedule(onscreen&&current===0?2100:dwell);
+   if(onscreen&&current===0)schedule(2100);else schedule();
   });
   observer.observe(root);
  }else onscreen=true;
