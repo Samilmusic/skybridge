@@ -1,56 +1,33 @@
-/* Exact supplied crest, paired with live type for legibility at mobile sizes. */
+/* The supplied burgundy lockup includes the company name; no duplicate label. */
 .sb-brand.sb-logo-link {
   box-sizing: border-box;
   display: inline-flex !important;
   flex: 0 0 auto;
   align-items: center;
-  gap: 8px;
   max-width: 100%;
-  padding: 4px 10px 4px 5px !important;
+  padding: 4px 8px !important;
   border: 1px solid #f1d7df;
-  border-radius: 10px;
+  border-radius: 9px;
   background: #fff9fa;
-  color: #501430 !important;
   text-decoration: none !important;
   vertical-align: middle;
 }
-.sb-brand.sb-logo-link > img,
-#portalDialog .cp-top .cp-wordmark {
+.sb-brand.sb-logo-link > img {
   display: block;
-  flex: none;
-  width: 43px !important;
+  width: clamp(140px, 17vw, 185px) !important;
   max-width: 100%;
-  height: 43px !important;
-  border-radius: 50%;
+  height: auto !important;
+  aspect-ratio: 640 / 129;
   object-fit: contain;
-}
-.sb-brand-type {
-  display: grid;
-  gap: 2px;
-  text-align: left;
-  white-space: nowrap;
-  line-height: 1.05;
-}
-.sb-brand-type b {
-  font: 800 16px/1.05 system-ui, sans-serif;
-  letter-spacing: -.035em;
-}
-.sb-brand.sb-logo-link .sb-brand-type small,
-#portalDialog .cp-top .sb-brand-type small {
-  display: block;
-  margin: 0;
-  font: 750 8px/1.1 system-ui, sans-serif;
-  letter-spacing: .15em;
 }
 .sb-footer .sb-brand.sb-logo-link { margin-bottom: 8px; }
 .sb-brand.sb-logo-link:focus-visible {
   outline: 3px solid #ed8da7;
   outline-offset: 3px;
 }
-#portalDialog .cp-top .cp-wordmark { width: 36px !important; height: 36px !important; }
 @media (max-width: 480px) {
-  .sb-brand.sb-logo-link { gap: 6px; padding: 4px 8px 4px 4px !important; }
-  .sb-brand.sb-logo-link > img { width: 34px !important; height: 34px !important; }
-  .sb-brand-type b { font-size: 14px; }
+  .sb-brand.sb-logo-link { padding: 4px 6px !important; }
+  .sb-brand.sb-logo-link > img { width: clamp(120px, 36vw, 146px) !important; }
 }
+.admin-brand .sb-brand.sb-logo-link > img { width: clamp(116px, 25vw, 156px) !important; }
 @media(max-width:560px){.admin-brand .admin-brand-context{display:none}}

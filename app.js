@@ -154,7 +154,7 @@ function startCustomerPortal(){
  const shellHeader=dialog.firstElementChild;
  if(shellHeader){
   shellHeader.classList.add('cp-top');
-  const title=$('strong',shellHeader);if(title)title.innerHTML='<img src="assets/skybridge-crest.webp?v=0bd7353fe3" width="144" height="144" alt="" class="cp-wordmark"><span class="sb-brand-type"><b>Sky Bridge</b><small>FZE LLC</small></span>';
+  const title=$('strong',shellHeader);if(title)title.innerHTML='<img src="assets/skybridge-wordmark.webp" width="640" height="129" alt="Sky Bridge FZE LLC" class="cp-wordmark">';
  }
  if(close){close.classList.add('cp-close');close.innerHTML=ico('close');close.setAttribute('aria-label','Close customer portal');close.onclick=()=>dialog.close();}
  host.style.removeProperty('margin-top');
