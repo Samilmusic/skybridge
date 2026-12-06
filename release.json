@@ -13,6 +13,7 @@
     "portal.css": "b96973386354",
     "shared.css": "634c61793e42",
     "shared.js": "dd18fa621cce",
+    "stripe-admin.js": "249ec017b5d3",
     "visa-data.js": "4a063456605d",
     "visa-portal.js": "f5e4154dc12f"
   }
