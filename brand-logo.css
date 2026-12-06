@@ -1,0 +1,33 @@
+/* The supplied burgundy lockup includes the company name; no duplicate label. */
+.sb-brand.sb-logo-link {
+  box-sizing: border-box;
+  display: inline-flex !important;
+  flex: 0 0 auto;
+  align-items: center;
+  max-width: 100%;
+  padding: 4px 8px !important;
+  border: 1px solid #f1d7df;
+  border-radius: 9px;
+  background: #fff9fa;
+  text-decoration: none !important;
+  vertical-align: middle;
+}
+.sb-brand.sb-logo-link > img {
+  display: block;
+  width: clamp(140px, 17vw, 185px) !important;
+  max-width: 100%;
+  height: auto !important;
+  aspect-ratio: 640 / 129;
+  object-fit: contain;
+}
+.sb-footer .sb-brand.sb-logo-link { margin-bottom: 8px; }
+.sb-brand.sb-logo-link:focus-visible {
+  outline: 3px solid #ed8da7;
+  outline-offset: 3px;
+}
+@media (max-width: 480px) {
+  .sb-brand.sb-logo-link { padding: 4px 6px !important; }
+  .sb-brand.sb-logo-link > img { width: clamp(120px, 36vw, 146px) !important; }
+}
+.admin-brand .sb-brand.sb-logo-link > img { width: clamp(116px, 25vw, 156px) !important; }
+@media(max-width:560px){.admin-brand .admin-brand-context{display:none}}

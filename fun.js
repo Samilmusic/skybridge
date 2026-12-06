@@ -20,16 +20,29 @@ function detailUnavailable(message){if($('#detailTitle'))$('#detailTitle').textC
 async function init(){
  const updateCats=()=>{if(!$('#cat'))return;const old=$('#cat').value;$('#cat').innerHTML='<option value="">All experiences</option>'+[...new Set(products.map(p=>p.category))].sort().map(x=>'<option>'+esc(x)+'</option>').join('');if([...$('#cat').options].some(x=>x.value===old))$('#cat').value=old;};
  updateCats();const detail=!!document.body.dataset.funDetail,id=new URLSearchParams(location.search).get('experience');
- const display=p=>{const button=$('#form')?.querySelector('[type=submit]');if(button)button.disabled=false;showDetail(p);open(p.id);};
+ const display=p=>{
+  const button=$('#form')?.querySelector('[type=submit]');
+  if(button)button.disabled=false;
+  showDetail(p);
+  if(selected?.id===p.id){
+   // The live title and price replace the snapshot without a second ticket query,
+   // clearing the chosen ticket, or rebuilding date controls under the visitor.
+   selected=p;
+   $('#heading').textContent=p.title;
+   $('#desc').textContent=p.description||'Select a ticket option and date to request availability.';
+  }else open(p.id);
+ };
  if(detail){const p=products.find(x=>x.id===id);if(p)display(p);else{const button=$('#form')?.querySelector('[type=submit]');if(button)button.disabled=true;}}
  else render();
  if(!db){if(detail&&!selected)detailUnavailable('We cannot load this experience right now. Browse other experiences or contact our team.');else catalogueMessage('Showing reference information. Contact our team for current availability.');return;}
  try{
- const query=db.from('fun_products').select('id,title,category,description,image_url,price_aed,source_from_aed,original_price_aed,source_checked_at').eq('is_published',true).order('sort_order');
+ let query=db.from('fun_products').select('id,title,category,description,image_url,price_aed,source_from_aed,original_price_aed,source_checked_at').eq('is_published',true);
+ // A detail page needs only its own product, not the full attractions catalogue.
+ query=detail?query.eq('id',id||'').limit(1):query.order('sort_order');
  const result=await Promise.race([query,new Promise(resolve=>setTimeout(()=>resolve({error:'timeout'}),6500))]);
- if(result.error||!result.data?.length)throw new Error('Catalogue unavailable');
+ if(result.error||!Array.isArray(result.data)||(!detail&&!result.data.length))throw new Error('Catalogue unavailable');
  products=result.data.map(p=>({...p,price_aed:p.source_checked_at?(p.source_from_aed??p.price_aed):p.price_aed}));updateCats();
- if(detail){const p=products.find(x=>x.id===id);if(p)display(p);else detailUnavailable('This experience is not currently listed. Please choose another experience or contact our team.');}else render();
+ if(detail){const p=products.find(x=>x.id===id);if(p)display(p);else {selected=null;detailRequest++;detailUnavailable('This experience is not currently listed. Please choose another experience or contact our team.');}}else render();
  }catch{if(detail&&!selected)detailUnavailable('The current catalogue could not be loaded. Please try again or contact us by WhatsApp.');else catalogueMessage('The current catalogue could not be loaded. Showing limited reference information; please contact us for availability.');}
 }
 if($('#q'))$('#q').oninput=render;if($('#cat'))$('#cat').onchange=render;init()})();
