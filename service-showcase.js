@@ -1,35 +1,40 @@
-/* Progressive enhancement: four independent routes, one optional autoplay tour. */
+/* Service tabs are shortcuts, never a prerequisite to the automatic tour. */
 (() => {
  'use strict';
  const root=document.querySelector('.sb-show');
  if(!root)return;
  const scenes=[...root.querySelectorAll('[data-show-scene]')], picks=[...root.querySelectorAll('[data-show-go]')];
- const control=root.querySelector('[data-show-play]'), nav=root.querySelector('[data-show-nav]'), status=root.querySelector('[data-show-status]');
- if(scenes.length!==picks.length||scenes.length<2||!control||!nav)return;
+ const nav=root.querySelector('[data-show-nav]'), status=root.querySelector('[data-show-status]');
+ if(scenes.length!==picks.length||scenes.length<2||!nav)return;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const interval=6800;
- let scene=0,timer,paused=reduced.matches,seen=false,hovered=false,focused=false;
- const view=next=>{
-  scene=next;
-  for(const [i,item] of scenes.entries())item.hidden=i!==scene;
-  picks.forEach((item,i)=>item.setAttribute('aria-pressed',String(scene===i)));
+ const dwell=3600;
+ let current=0,timer=0;
+ const rect=root.getBoundingClientRect();
+ let onscreen=rect.bottom>0&&rect.top<innerHeight;
+ const show=next=>{
+  current=next;
+  scenes.forEach((item,i)=>item.hidden=i!==current);
+  picks.forEach((item,i)=>item.setAttribute('aria-pressed',String(i===current)));
  };
- const update=()=>{
+ const focusedLink=()=>{
+  const target=document.activeElement;
+  return !!target?.closest('.sb-show-cta')&&root.contains(target)&&target.matches(':focus-visible');
+ };
+ const schedule=(delay=dwell)=>{
   clearTimeout(timer);
-  const running=seen&&!paused&&!reduced.matches&&!document.hidden&&!hovered&&!focused;
-  root.dataset.paused=String(paused);
-  root.dataset.running=String(running);
-  control.setAttribute('aria-label',paused?'Play service animation':'Pause service animation');
-  if(running)timer=setTimeout(()=>{view((scene+1)%scenes.length);update()},interval);
+  if(reduced.matches||!onscreen||document.hidden||focusedLink())return;
+  timer=setTimeout(()=>{
+   if(!document.hidden&&onscreen&&!focusedLink()&&!reduced.matches)show((current+1)%scenes.length);
+   schedule();
+  },delay);
  };
  const select=i=>{
-  paused=true;
-  view(i);
-  status.textContent=picks[i].textContent.trim()+' selected.';
-  update();
+  show(i);
+  if(status)status.textContent=picks[i].textContent.trim()+' selected.';
+  schedule();
  };
  nav.hidden=false;
- control.hidden=reduced.matches;
+ root.dataset.ready='';
  picks.forEach((pick,i)=>{
   pick.addEventListener('click',()=>select(i));
   pick.addEventListener('keydown',e=>{
@@ -44,23 +49,19 @@
    select(next);
   });
  });
- control.addEventListener('click',()=>{
-  paused=!paused;
-  if(!paused){focused=false;hovered=false}
-  update();
- });
- root.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovered=true;update()}});
- root.addEventListener('pointerleave',()=>{hovered=false;update()});
- root.addEventListener('focusin',e=>{focused=e.target!==control;update()});
- root.addEventListener('focusout',e=>{if(!root.contains(e.relatedTarget)){focused=false;update()}});
- document.addEventListener('visibilitychange',update);
- reduced.addEventListener?.('change',()=>{
-  if(reduced.matches)paused=true;
-  control.hidden=reduced.matches;
-  update();
- });
+ root.addEventListener('focusin',()=>{if(focusedLink())clearTimeout(timer)});
+ root.addEventListener('focusout',e=>{if(e.target.matches('.sb-show-cta'))queueMicrotask(()=>schedule())});
+ document.addEventListener('visibilitychange',()=>schedule());
+ window.addEventListener('pageshow',e=>{if(e.persisted)schedule()});
+ reduced.addEventListener?.('change',()=>schedule());
  if('IntersectionObserver' in window){
-  const observer=new IntersectionObserver(([entry])=>{seen=entry.isIntersecting;update()},{threshold:.25});
+  const observer=new IntersectionObserver(([entry])=>{
+   const next=entry.isIntersecting;
+   if(onscreen===next)return;
+   onscreen=next;
+   schedule(onscreen&&current===0?2100:dwell);
+  });
   observer.observe(root);
- }else{seen=true;update()}
+ }else onscreen=true;
+ schedule(2100);
 })();

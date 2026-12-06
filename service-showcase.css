@@ -36,22 +36,17 @@
 .sb-show-cta{display:inline-flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:6px 11px;border-radius:10px;border:1px solid #ffe0ed;background:#ffecf5;color:#301326;font-size:.82rem;font-weight:800;text-decoration:none;white-space:nowrap}
 .sb-show-cta:hover{background:white;color:#301326}
 .sb-show-cta svg{flex:none}
-.sb-show-play{position:absolute;z-index:4;top:18px;right:18px;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:11px;border:1px solid #ffffff68;background:#250f26e6;color:white;cursor:pointer}
-.sb-show-play svg{width:18px;height:18px}
-.sb-show-play .sb-show-play-icon,.sb-show[data-paused=true] .sb-show-pause-icon{display:none}
-.sb-show[data-paused=true] .sb-show-play-icon{display:block}
 .sb-show-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:6px}
 .sb-show-nav :is(button,a){display:flex;justify-content:center;align-items:center;gap:6px;min-width:0;min-height:48px;padding:4px 5px;border:1px solid #ffd8ed4a;background:#2b1226;color:#fff3f9;border-radius:10px;text-decoration:none;font-family:inherit;font-size:clamp(.69rem,1.2vw,.86rem);font-weight:750;line-height:1.12;cursor:pointer}
 .sb-show-nav svg{width:18px;height:18px;flex:none}
 .sb-show-nav button[aria-pressed=true]{color:#2c1024;background:linear-gradient(140deg,#ffeef6,#e9adc9);border-color:#ffd7ec;box-shadow:inset 0 1px 0 white}
 .sb-show-nav :is(button,a):hover{border-color:#ffd7ec}
 .sb-show :is(a,button):focus-visible,.sb-show-track:focus-visible{outline:2px solid #ffe3a7;outline-offset:2px}
-.sb-show[data-running=true]:not(:hover) .sb-show-route{animation:sbShowDash 5.8s linear infinite}
-.sb-show[data-running=true] .sb-show-art img{animation:sbShowPan 8s ease-out both}
-.sb-show[data-running=true] .sb-show-symbol{animation:sbShowLand .55s .11s cubic-bezier(.2,.8,.25,1) both}
-.sb-show[data-running=false] :is(.sb-show-route,.sb-show-art img,.sb-show-symbol){animation-play-state:paused}
+.sb-show[data-ready] .sb-show-scene:not([hidden]) .sb-show-route{animation:sbShowDash 3.8s linear both}
+.sb-show[data-ready] .sb-show-art img{animation:sbShowPan 3.6s cubic-bezier(.23,.65,.25,1) both}
+.sb-show[data-ready] .sb-show-symbol{animation:sbShowLand .55s .11s cubic-bezier(.2,.8,.25,1) both}
 @keyframes sbShowDash{to{stroke-dashoffset:-80}}
-@keyframes sbShowPan{from{transform:scale(1.025)}to{transform:scale(1.105)}}
+@keyframes sbShowPan{from{transform:scale(1.14) translate3d(-1.5%,1%,0)}to{transform:scale(1.02) translate3d(0,0,0)}}
 @keyframes sbShowLand{from{opacity:0;transform:translateY(12px) scale(.95)}to{opacity:1;transform:none}}
 .sb-show-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:880px){
@@ -68,7 +63,6 @@
  .sb-show{padding:5px;border-radius:17px}
  .sb-show-viewport{border-radius:12px}
  .sb-show-scene-label{top:11px;left:9px;font-size:.59rem}
- .sb-show-play{top:12px;right:12px}
  .sb-show-symbol{right:10px;bottom:10px;padding:5px 7px;font-size:.65rem}
  .sb-show-symbol svg{width:19px;height:19px}
  .sb-show-info{grid-template-columns:minmax(0,1fr);gap:8px;min-height:131px;padding:10px 11px}
@@ -84,19 +78,21 @@
 /* Each chapter has its own visual beat: stamp, ticket, location pin, dashboard. */
 .sb-show-prop{position:absolute;z-index:2;pointer-events:none;left:clamp(6px,6%,29px);bottom:clamp(2px,5%,20px);width:clamp(98px,30%,185px);color:var(--cue);filter:drop-shadow(0 2px 6px #190c24);opacity:.94}
 .sb-show-prop svg{width:100%;height:auto;display:block;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linejoin:round;stroke-linecap:round;overflow:visible}
-.sb-show[data-running=true] [data-show-scene=visa] .sb-show-prop{animation:sbShowStamp .46s .1s cubic-bezier(.22,.8,.3,1) both}
-.sb-show[data-running=true] [data-show-scene=experience] .sb-show-prop-accent{animation:sbShowSpark 1.8s .28s ease-in-out both}
-.sb-show[data-running=true] [data-show-scene=travel] .sb-show-prop-accent{animation:sbShowPin .75s cubic-bezier(.17,.88,.37,1.12) both}
-.sb-show[data-running=true] [data-show-scene=business] .sb-show-prop-accent{transform-origin:50% 73px;animation:sbShowChart .9s .18s cubic-bezier(.2,.7,.23,1) both}
-@keyframes sbShowStamp{from{opacity:0;transform:scale(1.28) rotate(-11deg)}to{opacity:.94;transform:scale(1) rotate(-5deg)}}
+.sb-show[data-ready] [data-show-scene=visa] .sb-show-prop{animation:sbShowStamp .46s .1s cubic-bezier(.22,.8,.3,1) both}
+.sb-show[data-ready] [data-show-scene=experience] .sb-show-prop-accent{animation:sbShowSpark 1.8s .28s ease-in-out both}
+.sb-show[data-ready] [data-show-scene=travel] .sb-show-prop-accent{animation:sbShowPin .75s cubic-bezier(.17,.88,.37,1.12) both}
+.sb-show[data-ready] [data-show-scene=business] .sb-show-prop-accent{transform-origin:50% 73px;animation:sbShowChart .9s .18s cubic-bezier(.2,.7,.23,1) both}
+@keyframes sbShowStamp{from{opacity:0;transform:scale(1.55) rotate(-17deg)}to{opacity:.94;transform:scale(1) rotate(-5deg)}}
 @keyframes sbShowSpark{0%,50%{opacity:.35}32%,75%,100%{opacity:1}}
 @keyframes sbShowPin{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
 @keyframes sbShowChart{from{transform:scaleY(.15);opacity:.45}to{transform:scaleY(1);opacity:1}}
 /* Put the four doors before the moving panel, so they are visible at first glance. */
 .sb-show-nav{margin:0 0 7px}
 .sb-show-viewport{position:relative}
-.sb-show-play{top:12px;right:12px}
 @media(max-width:545px){
  .sb-show-nav{margin:0 0 5px}
- .sb-show-play{top:8px;right:8px}
 }
+.sb-show[data-ready] .sb-show-scene:not([hidden]) .sb-show-art{animation:sbShowScene .44s cubic-bezier(.22,.7,.22,1) both}
+.sb-show[data-ready] .sb-show-scene:not([hidden]) .sb-show-info>div{animation:sbShowCopy .38s .07s ease-out both}
+@keyframes sbShowScene{from{opacity:.25}to{opacity:1}}
+@keyframes sbShowCopy{from{opacity:.25;transform:translate3d(0,7px,0)}to{opacity:1;transform:none}}
