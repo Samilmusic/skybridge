@@ -15,7 +15,8 @@
     "shared.js": "dd18fa621cce",
     "stripe-admin.js": "83158838bcdb",
     "visa-data.js": "4a063456605d",
+    "visa-fast.css": "4a6fc3d17dfe",
     "visa-payment.js": "6425fce91f98",
-    "visa-portal.js": "41dc031a78e4"
+    "visa-portal.js": "8c528ae09194"
   }
 }
