@@ -35,20 +35,28 @@ document.addEventListener('DOMContentLoaded',async()=>{
  const ref=new URLSearchParams(location.search).get('application');
  if(!area||!/^SB-[A-F0-9]{12}$/.test(ref||''))return;
  area.hidden=false;
- area.querySelector('#vpOpenApp').href='visa-detail.html?application='+encodeURIComponent(ref);
+ const caseUrl='visa-detail.html?application='+encodeURIComponent(ref);
+ const trackerUrl='track-visa.html?reference='+encodeURIComponent(ref);
+ const loginLink=area.querySelector('#vpSignIn');loginLink.href=trackerUrl;
  const status=area.querySelector('[role=status]'),resume=area.querySelector('#vpResume');
- status.textContent='Checking payment for '+ref+'…';
+ status.textContent='Checking your payment…';
  const db=window.SkyBridgeDB;
  if(!db){status.textContent='Checkout is unavailable.';return}
+ try{
  const {data:{session}}=await db.auth.getSession();
  if(!session){
   status.textContent='Sign in to your Sky Bridge account to check this payment.';
-  area.querySelector('#vpSignIn').hidden=false;
+  loginLink.hidden=false;
   return;
  }
- try{
   const result=await invoke({action:'visa_status',reference:ref});
-  status.textContent=ref+' · '+message(result.status);
+  status.textContent=message(result.status);
+  const appLink=area.querySelector('#vpOpenApp');appLink.href=caseUrl;appLink.hidden=false;
+  if(result.status==='paid'){
+   area.querySelector('#vpTrackingNumber').textContent=ref;
+   area.querySelector('#vpTrackApplication').href=trackerUrl;
+   area.querySelector('#vpTracking').hidden=false;
+  }
   if(result.status==='awaiting_payment'&&result.url){resume.hidden=false;resume.onclick=()=>checkout(result.url)}
  }catch(e){status.textContent=e.message}
 });

@@ -1,7 +1,7 @@
 {
   "assets": {
     "admin.js": "1f6cd9bc019f",
-    "app.js": "0f4cc8742bd2",
+    "app.js": "48519edf950b",
     "burgundy-glass.css": "3e2c56b880f4",
     "config.example.js": "5880128417f3",
     "config.js": "6ce8f946ec9b",
@@ -14,9 +14,11 @@
     "shared.css": "634c61793e42",
     "shared.js": "dd18fa621cce",
     "stripe-admin.js": "83158838bcdb",
+    "track-visa.js": "f8808dc305c9",
+    "visa-currency.js": "2526d4f523c0",
     "visa-data.js": "4a063456605d",
     "visa-fast.css": "4a6fc3d17dfe",
-    "visa-payment.js": "6425fce91f98",
-    "visa-portal.js": "8c528ae09194"
+    "visa-payment.js": "fd32c6a0e028",
+    "visa-portal.js": "5071bd7a352f"
   }
 }

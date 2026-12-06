@@ -1,2 +1,5 @@
 [functions.submit-enquiry]
 verify_jwt = false
+
+[functions.skybridge-currency]
+verify_jwt = false

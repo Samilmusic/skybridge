@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="robots" content="noindex,nofollow">
+ <meta name="referrer" content="no-referrer">
+ <title>Track your visa application | Sky Bridge</title>
+ <link rel="canonical" href="https://skybridgefze.com/track-visa.html">
+ <link rel="icon" href="assets/logo.svg">
+ <style>
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{min-height:100vh;margin:0;background:linear-gradient(140deg,#311026,#571831 68%,#762e48);color:#fff5f7;font:1rem/1.55 system-ui,sans-serif}
+  main{width:min(100% - 2rem,42rem);margin:clamp(1.25rem,7vh,4rem) auto 3rem}
+  a{color:inherit;text-underline-offset:.24em}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #d570a2;outline-offset:3px}
+  .brand{display:inline-flex;gap:.65rem;align-items:center;font-weight:780;text-decoration:none}
+  h1{font-size:clamp(1.8rem,7vw,3.2rem);line-height:1.06;margin:1.5rem 0 .7rem}
+  h2{font-size:1.27rem;margin:0 0 .4rem;line-height:1.25}
+  p{margin:.45rem 0 .95rem}
+  .panel{background:#fff6fa;color:#2b1423;border:1px solid #e3bccd;border-radius:1.1rem;padding:clamp(1rem,4vw,1.6rem);margin:1.1rem 0;box-shadow:0 1rem 2rem #1d081c30}
+  label{display:block;font-weight:680;margin-top:.7rem}
+  input,button,.action{min-height:44px;font:inherit;border-radius:.65rem}
+  input{width:100%;margin:.25rem 0 .12rem;padding:.6rem .8rem;border:1px solid #876475;background:#fff;color:#22111a}
+  button,.action{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:.6rem .95rem;background:#5a1839;border:1px solid #5a1839;color:#fff; font-weight:690;text-decoration:none;text-align:center}
+  button:disabled{opacity:.65;cursor:wait}
+  .secondary{background:#fff6fa;color:#57223e}
+  .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin-top:.9rem}
+  .actions a:not(.action){font-size:.93rem}
+  #caseDetails{overflow-wrap:anywhere}
+  #caseReference{font-size:1rem;color:#682347;letter-spacing:.055em;font-weight:780}
+  #casePayment{font-size:.95rem;font-weight:690}
+  #caseStatus{color:#57223e}
+  .steps{list-style:none;padding:0;margin:1rem 0 .5rem}
+  .steps li{padding:.38rem .55rem;margin:.25rem 0;border-left:3px solid #e4b7cb;color:#442a38}
+  .steps [aria-current=step]{border-left-color:#731c44;font-weight:750;background:#f4dfeb;border-radius:0 .45rem .45rem 0}
+  #trackMessage{margin:.85rem 0;min-height:1.55rem;font-weight:600}
+ </style>
+ <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js"></script>
+ <script defer src="config.js?v=6ce8f946ec9b"></script>
+ <script defer src="shared.js?v=dd18fa621cce"></script>
+ <script defer src="track-visa.js?v=f8808dc305c9"></script>
+</head>
+<body>
+ <main>
+  <a href="index.html" class="brand"><img src="assets/logo.svg" width="42" height="42" alt="">Sky Bridge</a>
+  <h1>Track your visa application</h1>
+  <p>Use the Sky Bridge reference on your confirmation. Sign in with the account that submitted the application.</p>
+  <form id="trackSignIn" class="panel" hidden>
+   <h2>Sign in securely</h2>
+   <label for="trackEmail">Email</label><input id="trackEmail" type="email" required autocomplete="username" maxlength="254">
+   <label for="trackPassword">Password</label><input id="trackPassword" type="password" required autocomplete="current-password">
+   <div class="actions"><button type="submit">Sign in</button><a href="reset-password.html">Forgot password?</a></div>
+  </form>
+  <form id="trackForm" class="panel" hidden>
+   <h2>Find your application</h2>
+   <label for="trackReference">Tracking number</label><input id="trackReference" type="text" required maxlength="15" placeholder="SB-XXXXXXXXXXXX" autocapitalize="characters" autocomplete="off" spellcheck="false">
+   <div class="actions"><button type="submit">Check status</button><a href="index.html?portal=open">My applications</a><button type="button" class="secondary" id="trackSignOut">Sign out</button></div>
+  </form>
+  <p id="trackMessage" role="status">Connecting securely…</p>
+  <section id="caseDetails" class="panel" hidden aria-labelledby="caseStatus">
+   <p id="caseReference"></p><h2 id="caseStatus" tabindex="-1"></h2><p id="caseExplanation"></p>
+   <p id="casePayment"></p>
+   <ol id="caseSteps" class="steps" aria-label="Sky Bridge application progress"></ol>
+   <div class="actions"><a class="action" id="caseOpen" href="index.html?portal=open">Open application &amp; documents</a></div>
+   <p><small>These updates come from Sky Bridge. This is not a government visa tracker.</small></p>
+  </section>
+ </main>
+</body>
+</html>

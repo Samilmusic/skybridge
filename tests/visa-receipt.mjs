@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {visaReceipt} from '../supabase/functions/skybridge-visa-webhook/receipt.mjs';
+const ref='SB-111AAA222BBB';
+const receipt=visaReceipt(ref,13900);
+assert.equal(receipt.subject,'Sky Bridge | Visa payment confirmed');
+assert.match(receipt.text,/139\.00 USD/);
+assert.match(receipt.text,new RegExp(ref));
+assert.match(receipt.html,/https:\/\/skybridgefze\.com\/track-visa\.html\?reference=SB-111AAA222BBB/);
+assert.match(receipt.text,/Payment does not mean visa approval/);
+assert.throws(()=>visaReceipt('x"><img>',13900));
+assert.throws(()=>visaReceipt(ref,-1));
+console.log('PASS: approved receipt text, exact USD, reference, safe tracker link');
