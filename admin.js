@@ -22,7 +22,7 @@ function showLogin(){
 }
 async function refreshAll(){await Promise.all([loadApps(),loadProducts()]);}
 async function loadApps(){
- const {data,error}=await api.from('visa_applications').select('id,reference,contact_email,contact_phone,destination_country,applicant_count,price_usd,status,notes,visa_product_id,created_at').order('created_at',{ascending:false}).limit(500);
+ const {data,error}=await api.from('visa_applications').select('id,reference,contact_email,contact_phone,destination_country,applicant_count,price_usd,status,payment_status,notes,visa_product_id,created_at').order('created_at',{ascending:false}).limit(500);
  if(error){note('#applicationsMessage',error.message,true);return}
  apps=data||[];note('#applicationsMessage',apps.length>=500?'Showing newest 500 applications. Refine your search for older cases.':'');
  const counts=['received','reviewing','documents_required','processing'].map(s=>apps.filter(a=>a.status===s).length);
@@ -33,7 +33,7 @@ async function loadApps(){
 function renderApps(){
  const q=$('#search').value.trim().toLowerCase(),status=$('#statusFilter').value;
  const filtered=apps.filter(a=>(!status||a.status===status)&&(!q||[a.reference,a.contact_email,a.destination_country,a.visa_product_id].some(x=>String(x||'').toLowerCase().includes(q))));
- $('#applicationRows').innerHTML=filtered.length?filtered.map(a=>'<tr><td><b>'+esc(a.reference)+'</b></td><td>'+esc(a.contact_email)+'</td><td>'+esc(a.destination_country.toUpperCase())+'</td><td>'+money(a.price_usd)+'</td><td><span class="status">'+esc(a.status.replaceAll('_',' '))+'</span></td><td><button data-id="'+esc(a.id)+'">View</button></td></tr>').join(''):'<tr><td colspan="6">No matching applications.</td></tr>';
+ $('#applicationRows').innerHTML=filtered.length?filtered.map(a=>'<tr><td><b>'+esc(a.reference)+'</b></td><td>'+esc(a.contact_email)+'</td><td>'+esc(a.destination_country.toUpperCase())+'</td><td>'+money(a.price_usd)+(a.payment_status!=='not_available'?'<br><small>Payment: '+esc(a.payment_status)+'</small>':'')+'</td><td><span class="status">'+esc(a.status.replaceAll('_',' '))+'</span></td><td><button data-id="'+esc(a.id)+'">View</button></td></tr>').join(''):'<tr><td colspan="6">No matching applications.</td></tr>';
  $('#applicationRows').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>openDetail(b.dataset.id));
 }
 async function openDetail(id){

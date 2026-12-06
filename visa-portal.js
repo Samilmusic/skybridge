@@ -83,7 +83,7 @@ function render(){
   '<h3 class="vp-section-title vp-trip-title">Trip details</h3><div class="vp-row">'+field('Purpose of travel','<select id="vpPurpose"><option value="tourism">Tourism</option><option value="business">Business</option><option value="family">Family visit</option><option value="other">Other</option></select>')+
   field('Estimated departure date','<input id="vpTravelDate" type="date">')+'</div>'+
   '<div class="vp-actions"><button id="vpNext" data-label="'+(dest.enquiryOnly?'Request consultation →':'Continue to travelers →')+'" class="vp-primary">'+(dest.enquiryOnly?'Request consultation →':'Continue to travelers →')+'</button></div>'+
-  '<p id="vpFeedback" role="alert"></p></div><aside class="vp-summary"><div class="vp-summary-photo" style="background-image:linear-gradient(transparent,#00211edc),url(&quot;'+X(dest.image)+'&quot;)"><span>'+dest.flag+'</span><strong>'+X(dest.name)+'</strong></div><h4>Application summary</h4><div class="vp-summary-line"><span>Service</span><b>'+X(p?.title||'Not selected')+'</b></div><div class="vp-summary-line"><span>Reference processing</span><b>'+X(dest.process)+'</b></div><div class="vp-summary-line total"><span>Price per traveler</span>'+(p?'<b>'+fmt(p.price_usd)+'<small class="sb-currency">'+aed(p.price_usd)+'</small></b>':'<strong class="vp-price-pending">Select an option to see the price</strong>')+'</div><p class="vp-small">Indicative prices in USD. AED equivalents use 3.6725 for guidance; your final quote states the payable currency, service fees, government charges and applicable taxes separately. No payment is taken here.</p></aside></div>');
+  '<p id="vpFeedback" role="alert"></p></div><aside class="vp-summary"><div class="vp-summary-photo" style="background-image:linear-gradient(transparent,#00211edc),url(&quot;'+X(dest.image)+'&quot;)"><span>'+dest.flag+'</span><strong>'+X(dest.name)+'</strong></div><h4>Application summary</h4><div class="vp-summary-line"><span>Service</span><b>'+X(p?.title||'Not selected')+'</b></div><div class="vp-summary-line"><span>Reference processing</span><b>'+X(dest.process)+'</b></div><div class="vp-summary-line total"><span>Price per traveler</span>'+(p?'<b>'+fmt(p.price_usd)+'<small class="sb-currency">'+aed(p.price_usd)+'</small></b>':'<strong class="vp-price-pending">Select an option to see the price</strong>')+'</div><p class="vp-small">Visa assistance prices are in USD. The AED equivalent is for guidance only. Review the full USD total before paying.</p></aside></div>');
   $('#vpNationality').value=ui.nationality;$('#vpResidence').value=ui.residence;
   if(dest.code==='om')$('#vpGCC').value=ui.gcc;
   $('#vpPurpose').value=ui.purpose;$('#vpTravelDate').value=ui.travelDate;$('#vpTravelDate').min=new Date().toISOString().slice(0,10);
@@ -117,7 +117,7 @@ function renderTravelers(){
  field('Contact phone *','<input type="tel" required id="vpPhone" maxlength="35" value="'+X(ui.phone||'')+'">')+'</div>'+
  ui.travelers.map(travelerForm).join('')+
  '<button id="vpAddTraveler" class="vp-secondary" type="button">+ Add another traveler</button>'+
- '<div class="vp-actions"><button class="vp-secondary" type="button" id="vpBack">← Back</button><button id="vpNext" data-label="Review application →" class="vp-primary">Review application →</button></div><p id="vpFeedback" role="alert"></p></div><aside class="vp-summary"><h4>Application total</h4><div class="vp-summary-line"><span>Visa</span><b>'+X(ui.product.title)+'</b></div><div class="vp-summary-line"><span>Travelers</span><b>'+ui.travelers.length+'</b></div><div class="vp-summary-line total"><span>Subtotal</span><b>'+fmt(ui.product.price_usd*ui.travelers.length)+'</b></div><p class="vp-small">Documents are uploaded securely after the application record is created. Payment is not currently available.</p></aside></div>');
+ '<div class="vp-actions"><button class="vp-secondary" type="button" id="vpBack">← Back</button><button id="vpNext" data-label="Review application →" class="vp-primary">Review application →</button></div><p id="vpFeedback" role="alert"></p></div><aside class="vp-summary"><h4>Application total</h4><div class="vp-summary-line"><span>Visa</span><b>'+X(ui.product.title)+'</b></div><div class="vp-summary-line"><span>Travelers</span><b>'+ui.travelers.length+'</b></div><div class="vp-summary-line total"><span>Subtotal</span><b>'+fmt(ui.product.price_usd*ui.travelers.length)+'</b></div><p class="vp-small">You can upload documents and continue to secure payment after saving your application.</p></aside></div>');
  document.querySelectorAll('.vp-traveler').forEach((form,i)=>{form.querySelector('[name=nationality]').value=ui.travelers[i].nationality||ui.nationality;form.querySelector('[name=gender]').value=ui.travelers[i].gender||'';});
  $('#vpAddTraveler').onclick=()=>{saveTravelerEntries();ui.email=$('#vpEmail').value;ui.phone=$('#vpPhone').value;if(ui.travelers.length>=10)return showError('Maximum 10 travelers per application.');ui.travelers.push({nationality:ui.nationality});render();};
  document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{saveTravelerEntries();ui.email=$('#vpEmail').value;ui.phone=$('#vpPhone').value;ui.travelers.splice(Number(b.dataset.remove),1);render()});
@@ -127,9 +127,9 @@ function renderTravelers(){
 function renderReview(){
  const total=Number(ui.product.price_usd)*ui.travelers.length;
  layout(baseHead('Review your request','Confirm the details before secure submission.')+steps()+'<div class="vp-layout"><div class="vp-main"><div class="vp-review-box"><div class="vp-review-big">'+X(ui.dest.name)+' <span>'+fmt(total)+'</span></div><p>'+X(ui.product.title)+' · '+X(ui.product.stay_label)+'</p><div class="vp-summary-line"><span>Passport</span><b>'+X(ui.nationality)+'</b></div><div class="vp-summary-line"><span>Residence</span><b>'+X(ui.residence)+'</b></div><div class="vp-summary-line"><span>Applicants</span><b>'+ui.travelers.length+'</b></div><div class="vp-summary-line"><span>Contact</span><b>'+X(ui.email)+'</b></div></div><h3 class="vp-section-title">Travelers</h3>'+ui.travelers.map((t,i)=>'<p>'+(i+1)+'. '+X(t.first_name)+' '+X(t.last_name)+' — '+X(t.nationality)+'</p>').join('')+
- '<p class="vp-warning">Submitting saves your enquiry and does not charge any payment. Visa eligibility, requirements and processing times will be confirmed individually. Visa approval is not guaranteed.</p>'+
+ '<p class="vp-warning">Submitting saves your application. You will review the payment terms before paying in USD. Payment is for visa assistance, not an official submission or approval.</p>'+
  '<label class="vp-check"><input id="vpConsent" type="checkbox"> I confirm I have permission to submit these traveler details and have read the <a href="privacy.html">privacy notice</a> and <a href="terms.html">service terms</a>.</label>'+
- '<div class="vp-actions"><button class="vp-secondary" id="vpBack" type="button">← Back</button><button class="vp-primary" id="vpNext" data-label="Submit request securely →">Submit request securely →</button></div><p id="vpFeedback" role="alert"></p></div><aside class="vp-summary"><h4>Summary</h4><div class="vp-summary-line"><span>Per traveler</span><b>'+fmt(ui.product.price_usd)+'</b></div><div class="vp-summary-line"><span>Travelers</span><b>'+ui.travelers.length+'</b></div><div class="vp-summary-line total"><span>Request value</span><b>'+fmt(total)+'</b></div><p class="vp-small">No payment is collected at this stage.</p></aside></div>');
+ '<div class="vp-actions"><button class="vp-secondary" id="vpBack" type="button">← Back</button><button class="vp-primary" id="vpNext" data-label="Save and continue →">Save and continue →</button></div><p id="vpFeedback" role="alert"></p></div><aside class="vp-summary"><h4>Summary</h4><div class="vp-summary-line"><span>Per traveler</span><b>'+fmt(ui.product.price_usd)+'</b></div><div class="vp-summary-line"><span>Travelers</span><b>'+ui.travelers.length+'</b></div><div class="vp-summary-line total"><span>Total in USD</span><b>'+fmt(total)+'</b></div><p class="vp-small">You will pay on Stripe’s secure checkout page.</p></aside></div>');
  $('#vpBack').onclick=()=>{ui.step=1;render()};$('#vpNext').onclick=()=>{if(!$('#vpConsent').checked)return showError('Please confirm your consent.');submit()};
 }
 async function submit(){
@@ -160,18 +160,51 @@ function renderDocuments(){
  const a=ui.app;
  layout(baseHead('Application received','Your request has been recorded. Upload available documents securely below.')+steps()+
  '<div class="vp-success"><div class="vp-success-icon">✓</div><h3>Your tracking reference</h3><strong>'+X(a.reference)+'</strong><p>Submitted request value: '+fmt(a.price_usd)+' · Status: '+X(a.status)+'</p></div>'+
+ '<section class="vp-review-box" aria-labelledby="vpPayHeading"><h3 id="vpPayHeading">Secure visa payment</h3><div class="vp-summary-line"><span>Visa assistance total</span><b>'+fmt(a.price_usd)+'</b></div>'+
+ '<p>Payment does not guarantee visa eligibility or approval. If Sky Bridge finds you ineligible before submitting your file to the authority, you receive a full refund. After submission, contact us about the applicable refund conditions. Your legal rights are unaffected.</p>'+
+ '<label class="vp-check"><input type="checkbox" id="vpPayConsent"> I accept the payment conditions above and the <a href="terms.html" target="_blank" rel="noopener">service terms</a>.</label>'+
+ '<div class="vp-actions"><button type="button" id="vpPay" class="vp-primary" disabled>Pay '+fmt(a.price_usd)+' on Stripe →</button></div><p id="vpPayResult" role="status" aria-live="polite"></p></section>'+
  '<div class="vp-upload-grid">'+ui.travelers.map((t,i)=>'<section class="vp-traveler"><h3>'+X(t.first_name)+' '+X(t.last_name)+'</h3>'+['passport','photo','flight','hotel','supporting'].map(kind=>field(kind==='passport'?'Passport scan':kind==='photo'?'Personal photo':kind==='flight'?'Flight reservation':kind==='hotel'?'Hotel booking':'Supporting document','<input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" class="vpUpload" data-traveler="'+i+'" data-kind="'+kind+'">')).join('')+'</section>').join('')+'</div>'+
  '<p class="vp-small">Passport scans and personal photos are recommended for each traveler; other documents may be requested later. Uploads remain private. Maximum 10 MB each.</p>'+
  '<p id="vpFeedback" role="status"></p><div class="vp-actions"><button id="vpDone" class="vp-primary">Done</button></div>');
  document.querySelectorAll('.vpUpload').forEach(input=>input.onchange=async e=>{const file=e.target.files?.[0];if(!file)return;const allowed=['image/jpeg','image/png','image/webp','application/pdf'];if(!allowed.includes(file.type)||file.size>10485760)return showError('Use JPG, PNG, WEBP or PDF, maximum 10 MB.');const uid=ui.user.id,ext=({ 'image/jpeg':'jpg','image/png':'png','image/webp':'webp','application/pdf':'pdf'})[file.type];const path=uid+'/'+ui.app.id+'/'+crypto.randomUUID()+'-'+input.dataset.kind+'.'+ext;input.disabled=true;const {error:uploadErr}=await db.storage.from('skybridge-documents').upload(path,file,{contentType:file.type,upsert:false});if(uploadErr){input.disabled=false;return showError(uploadErr.message)}const {error:recordErr}=await db.from('visa_documents').insert({application_id:ui.app.id,user_id:uid,traveler_index:Number(input.dataset.traveler),document_type:input.dataset.kind,storage_path:path});if(recordErr){input.disabled=false;return showError('File uploaded but record creation failed: '+recordErr.message)}input.insertAdjacentHTML('afterend','<span class="vp-file-success">✓ Uploaded securely</span>');});
+ const consent=$('#vpPayConsent'), pay=$('#vpPay'), status=$('#vpPayResult');
+ const enabled=a.payment_status!=='paid'&&a.payment_status!=='refunded';
+ if(!enabled){consent.disabled=true;status.textContent=window.SkyBridgeVisaPayment.message(a.payment_status);}
+ consent.onchange=()=>{pay.disabled=!enabled||!consent.checked};
+ pay.onclick=async()=>{
+  if(!consent.checked||!enabled)return;
+  pay.disabled=true;consent.disabled=true;status.textContent='Opening Stripe Checkout…';
+  try{
+   const result=await window.SkyBridgeVisaPayment.start(a.reference,a.price_usd,true);
+   if(result.status==='awaiting_payment'&&result.url){window.SkyBridgeVisaPayment.checkout(result.url);return}
+   status.textContent=window.SkyBridgeVisaPayment.message(result.status);
+   if(result.status==='paid'||result.status==='refunded')return;
+  }catch(e){status.textContent=e.message}
+  consent.disabled=false;pay.disabled=!consent.checked;
+ };
  $('#vpDone').onclick=closePortal;
 }
 function consultation(){
  window.location.href='index.html?service='+encodeURIComponent('Visa & global mobility')+'&message='+encodeURIComponent('Schengen consultation. Passport: '+ui.nationality+'. Residence: '+ui.residence+'. Purpose: '+ui.purpose+'.')+'#contact';
 }
+async function reopenApplication(ref){
+ if(!db||!/^SB-[A-F0-9]{12}$/.test(ref))return false;
+ const {data:{user}}=await db.auth.getUser();
+ if(!user){layout(baseHead('Sign in to view your application','Open your account to check payment and documents.')+'<p><a class="vp-primary" href="index.html?portal=open">Sign in →</a></p>');return true}
+ const {data:a,error}=await db.from('visa_applications').select('id,reference,status,payment_status,destination_country,price_usd,applicant_count').eq('reference',ref).eq('user_id',user.id).maybeSingle();
+ if(error||!a){layout(baseHead('Application unavailable','This application could not be found in your account.')+'<p><a href="index.html?portal=open">My applications</a></p>');return true}
+ const dest=destByCode(a.destination_country);
+ if(!dest)return false;
+ layout(baseHead('Loading application…','Checking your documents.'));
+ ui.user=user;ui.app=a;ui.step=3;ui.dest=dest;
+ // The upload slots use the original traveler order, represented by the count.
+ ui.travelers=Array.from({length:a.applicant_count},()=>({}));
+ render();return true;
+}
 async function openPortal(code){
  const dest=destByCode(code);if(!dest){layout(baseHead('Choose a visa destination','This destination is unavailable. Please choose an available service.')+'<p><a class="vp-primary" href="index.html#destinations">View all destinations →</a></p>');return;}
- ui.requestId=crypto.randomUUID();ui.dest=dest;document.title=dest.name+' Visa Assistance | Sky Bridge';const desc=document.querySelector('meta[name=description]');if(desc)desc.content='Compare '+dest.name+' visa assistance, indicative fees and required traveler information.';ui.step=0;ui.product=null;ui.nationality='';ui.residence='';ui.gcc='';ui.purpose='tourism';ui.travelDate='';ui.travelers=[{}];ui.app=null;ui.email='';ui.phone='';
+ ui.requestId=crypto.randomUUID();ui.dest=dest;document.title=dest.name+' Visa Assistance | Sky Bridge';const desc=document.querySelector('meta[name=description]');if(desc)desc.content='Compare '+dest.name+' visa assistance, prices and required traveler information.';ui.step=0;ui.product=null;ui.nationality='';ui.residence='';ui.gcc='';ui.purpose='tourism';ui.travelDate='';ui.travelers=[{}];ui.app=null;ui.email='';ui.phone='';
  const params=new URLSearchParams(location.search);ui.nationality=D.countries.some(c=>c.code===params.get('passport'))?params.get('passport'):'';ui.residence=D.countries.some(c=>c.code===params.get('residence'))?params.get('residence'):'';
  const dialog=$('#visaPortalDialog');if(!dialog)return;
  if(!document.body.dataset.visaDetail){window.location.href='visa-'+encodeURIComponent(code)+'.html';return;}layout(baseHead('Loading visa services…','Retrieving the catalogue.'));
@@ -191,7 +224,7 @@ async function cards(){
 }
 document.addEventListener('DOMContentLoaded',()=>{
  const dialog=$('#visaPortalDialog');if(!dialog)return;
- if(document.body.dataset.visaDetail){const code=(new URLSearchParams(location.search).get('destination')||document.body.dataset.destination);if(code)openPortal(code);else layout(baseHead('Choose a visa destination','Select a destination from the visa catalogue.')+'<p><a class="vp-primary" href="index.html#destinations">View all destinations →</a></p>');}else dialog.addEventListener('click',e=>{if(e.target===dialog)closePortal();});
+ if(document.body.dataset.visaDetail){const params=new URLSearchParams(location.search), code=params.get('destination')||document.body.dataset.destination, ref=params.get('application');if(ref&&/^SB-[A-F0-9]{12}$/.test(ref)){reopenApplication(ref).catch(()=>layout(baseHead('Application unavailable','Please return to My applications and try again.')));}else if(code)openPortal(code);else layout(baseHead('Choose a visa destination','Select a destination from the visa catalogue.')+'<p><a class="vp-primary" href="index.html#destinations">View all destinations →</a></p>');}else dialog.addEventListener('click',e=>{if(e.target===dialog)closePortal();});
  cards();
  const hero=$('#visaForm');if(hero){
  $('#passport').innerHTML=options();$('#residency').innerHTML=options();

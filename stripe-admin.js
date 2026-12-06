@@ -30,6 +30,17 @@
     }catch{readinessResult.textContent='Could not verify the Stripe connection.'}
     finally{readiness.disabled=false;}
   });
+  const enableVisa=document.querySelector('#enableVisaCheckout'), visaResult=document.querySelector('#enableVisaResult');
+  enableVisa?.addEventListener('click',async()=>{
+    enableVisa.disabled=true;visaResult.textContent='Setting up automatic payment confirmation…';
+    try{
+      const {data,error}=await db.functions.invoke('skybridge-checkout',{body:{action:'enable_visa_checkout',confirm:true}});
+      if(error){let reason;try{reason=(await error.context.json())?.error}catch{};throw new Error(reason||'Visa checkout could not be enabled.')}
+      if(data?.enabled!==true||data.currency!=='usd')throw new Error('Visa checkout could not be enabled.');
+      visaResult.textContent='Direct visa checkout is live in USD. Customers can pay on the site. No payment was made.';
+    }catch(e){visaResult.textContent=e.message}
+    finally{enableVisa.disabled=false;}
+  });
   form.addEventListener('input',clear);
   copy.addEventListener('click',async()=>{
     try {await navigator.clipboard.writeText(link.href);status.textContent='Checkout link copied.'}
@@ -60,7 +71,7 @@
       }
       const labels={paid:'Paid · confirmed by Stripe',expired:'Expired · reconcile before issuing another link',awaiting_payment:'Awaiting payment',pending:'Payment pending'};
       if(!Object.hasOwn(labels,data?.status))throw new Error('unexpected status');
-      status.textContent=labels[data.status]+' · AED '+(data.amount_fils/100).toFixed(2)+' · '+data.reference;
+      status.textContent=labels[data.status]+' · '+(data.currency==='usd'?'USD':'AED')+' '+(data.amount_fils/100).toFixed(2)+' · '+data.reference;
       if(data.url){
         const url=new URL(data.url);
         if(url.origin!=='https://checkout.stripe.com'||url.username||url.password||!url.pathname.startsWith('/c/pay/'))throw new Error('bad URL');
