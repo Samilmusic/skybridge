@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import { validInput, canQuote, checkoutParams, validateSession, sessionView } from './core.mjs';
+import { kinds, validInput, canQuote, checkoutParams, validateSession, sessionView } from './core.mjs';
 const allowedOrigins = new Set(['https://skybridgefze.com','https://www.skybridgefze.com']);
 const env = (name:string) => Deno.env.get(name)?.trim() || '';
 class StripeFailure extends Error { constructor(readonly http:number){super('Stripe request failed');} }
@@ -32,14 +32,18 @@ Deno.serve(async req=>{
     const raw=await req.text();
     if(raw.length>1024)return reply({error:'Request too large'},413);
     let x;try{x=JSON.parse(raw)}catch{return reply({error:'Invalid request'},400)}
-    if(!validInput(x))return reply({error:'Check reference, service and AED amount'},400);
+    const health = x?.action==='readiness';
+    if(!health&&!validInput(x))return reply({error:'Check reference, service and AED amount'},400);
     const key=env('STRIPE_SECRET_KEY'), account=env('STRIPE_ACCOUNT_ID');
     if(env('STRIPE_LIVE_ENABLED')!=='true'||!(/^(sk|rk)_live_[A-Za-z0-9]+$/.test(key))||!/^acct_[A-Za-z0-9]+$/.test(account))
       return reply({error:'Live Stripe is not configured or enabled'},503);
-    if(x.action==='create'&&!env('STRIPE_APPROVED_SERVICES').split(',').map(v=>v.trim()).includes(x.kind))
+    const services = [...new Set(env('STRIPE_APPROVED_SERVICES').split(',').map(v=>v.trim()).filter(v=>Object.hasOwn(kinds,v)))];
+    if(x.action==='create'&&!services.includes(x.kind))
       return reply({error:'This service is not enabled for live Stripe payments'},409);
     const merchant=await stripe(key,'/account');
-    if(merchant?.id!==account||merchant?.charges_enabled!==true) return reply({error:'Stripe account does not match or cannot accept charges'},409);
+    if(merchant?.id!==account) return reply({error:'Stripe key belongs to a different account than STRIPE_ACCOUNT_ID'},409);
+    if(merchant?.charges_enabled!==true) return reply({error:'Stripe reports charges are not enabled for this account'},409);
+    if(health) return reply({ready:services.length>0, services, live:true, charges_enabled:true});
     const table=db.from('skybridge_checkout_quotes');
     const lookup=()=>db.from('skybridge_checkout_quotes').select('*').eq('reference',x.reference).maybeSingle();
     let {data:q,error:readError}=await lookup();

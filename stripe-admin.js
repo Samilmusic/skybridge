@@ -13,6 +13,23 @@
   }
   db.auth.onAuthStateChange(()=>setTimeout(show,0));show();
   function clear(){result.hidden=true;link.hidden=true;link.removeAttribute('href');copy.hidden=true;}
+  const readiness=document.querySelector('#stripeReadiness'), readinessResult=document.querySelector('#stripeReadinessResult');
+  readiness?.addEventListener('click',async()=>{
+    readiness.disabled=true;readinessResult.textContent='Checking the live Stripe account…';
+    try{
+      const {data,error}=await db.functions.invoke('skybridge-checkout',{body:{action:'readiness'}});
+      if(error){
+        let reason;try{reason=(await error.context.json())?.error}catch{}
+        readinessResult.textContent=typeof reason==='string'?reason:'Could not verify the account.';
+        return;
+      }
+      const names={business:'Business services',visa:'Visa assistance',experience:'UAE experiences & reservations'};
+      if(data?.live!==true||data?.charges_enabled!==true||!Array.isArray(data?.services))throw new Error('unexpected readiness');
+      const selected=data.services.filter(s=>Object.hasOwn(names,s)).map(s=>names[s]);
+      readinessResult.textContent=selected.length?'Stripe connection verified. Enabled in Sky Bridge: '+selected.join(', ')+'. No payment was made.':'Stripe account verified. No services have been enabled in Sky Bridge.';
+    }catch{readinessResult.textContent='Could not verify the Stripe connection.'}
+    finally{readiness.disabled=false;}
+  });
   form.addEventListener('input',clear);
   copy.addEventListener('click',async()=>{
     try {await navigator.clipboard.writeText(link.href);status.textContent='Checkout link copied.'}
