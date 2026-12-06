@@ -91,7 +91,7 @@ function render(){
   '<h3 class="vp-section-title vp-trip-title">Trip details</h3><div class="vp-row">'+field('Purpose of travel','<select id="vpPurpose"><option value="tourism">Tourism</option><option value="business">Business</option><option value="family">Family visit</option><option value="other">Other</option></select>')+
   field('Estimated departure date','<input id="vpTravelDate" type="date">')+'</div>'+
   '<div class="vp-actions"><button id="vpNext" data-label="'+(dest.enquiryOnly?'Request consultation →':'Continue to travelers →')+'" class="vp-primary">'+(dest.enquiryOnly?'Request consultation →':'Continue to travelers →')+'</button></div>'+
-  '<p id="vpFeedback" role="alert"></p></div><aside class="vp-summary"><div class="vp-summary-photo" style="background-image:linear-gradient(transparent,#00211edc),url(&quot;'+X(dest.image)+'&quot;)"><span>'+dest.flag+'</span><strong>'+X(dest.name)+'</strong></div><h4>Application summary</h4><div class="vp-summary-line"><span>Service</span><b>'+X(p?.title||'Not selected')+'</b></div><div class="vp-summary-line"><span>Reference processing</span><b>'+X(dest.process)+'</b></div><div class="vp-summary-line total"><span>Price per traveler</span>'+(p?'<b>'+fmt(p.price_usd)+local(p.price_usd)+'</b>':'<strong class="vp-price-pending">Select an option to see the price</strong>')+'</div><p class="vp-small">Visa assistance prices are in USD. A local currency estimate, if shown, is for guidance only. Review the full USD total before paying.</p></aside></div>');
+  '<p id="vpFeedback" role="alert"></p></div><aside class="vp-summary"><div class="vp-summary-photo"><img class="visa-summary-image" src="'+X(dest.applicationPhoto||dest.image)+'" alt="" width="'+X(dest.photoWidth||900)+'" height="'+X(dest.photoHeight||460)+'" loading="lazy" decoding="async"><span>'+dest.flag+'</span><strong>'+X(dest.name)+'</strong></div><h4>Application summary</h4><div class="vp-summary-line"><span>Service</span><b>'+X(p?.title||'Not selected')+'</b></div><div class="vp-summary-line"><span>Reference processing</span><b>'+X(dest.process)+'</b></div><div class="vp-summary-line total"><span>Price per traveler</span>'+(p?'<b>'+fmt(p.price_usd)+local(p.price_usd)+'</b>':'<strong class="vp-price-pending">Select an option to see the price</strong>')+'</div><p class="vp-small">Visa assistance prices are in USD. A local currency estimate, if shown, is for guidance only. Review the full USD total before paying.</p></aside></div>');
   $('#vpNationality').value=ui.nationality;$('#vpResidence').value=ui.residence;
   if(dest.code==='om')$('#vpGCC').value=ui.gcc;
   $('#vpPurpose').value=ui.purpose;$('#vpTravelDate').value=ui.travelDate;$('#vpTravelDate').min=new Date().toISOString().slice(0,10);
@@ -327,9 +327,20 @@ async function reopenApplication(ref){
  render();return true;
 }
 function themeDestination(code){
- if(!/^[a-z]{2}$/.test(code)||!destByCode(code))return;
+ if(!/^[a-z]{2}$/.test(code))return;
+ const dest=destByCode(code);if(!dest)return;
  document.body.dataset.visaTheme=code;
  const host=$('#visaPortalBody');if(host)host.dataset.visaTheme=code;
+ const figure=$('.visa-intro-image'), image=figure?.querySelector('img');
+ if(image&&dest.applicationPhoto&&image.getAttribute('src')!==dest.applicationPhoto){
+  image.width=dest.photoWidth;image.height=dest.photoHeight;
+  image.src=dest.applicationPhoto;figure.hidden=false;
+  const heading=$('.visa-intro-copy h1');
+  if(heading&&document.body.dataset.destination!==code)heading.textContent=dest.name+' visa assistance';
+  const caption=figure.querySelector('.visa-intro-caption'), credit=figure.querySelector('.visa-intro-credit');
+  if(caption)caption.textContent=dest.photoCaption;
+  if(credit){credit.href='assets/visa-landing/credits.html#'+dest.photoCredit;credit.textContent=code==='id'?'Photo: Philip Nalangan':'Photo credit';}
+ }
 }
 async function openPortal(code){
  const dest=destByCode(code);if(!dest){layout(baseHead('Choose a visa destination','This destination is unavailable. Please choose an available service.')+'<p><a class="vp-primary" href="visas.html#destinations">View all destinations →</a></p>');return;}

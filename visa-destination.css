@@ -1,84 +1,91 @@
-/* Destination-specific editorial art: one small, local decorative SVG per visa. */
+/* Destination-specific photography. Reuse the local landing-page photo assets. */
 body[data-visa-detail]:not([data-visa-theme])[data-destination="ae"],
 body[data-visa-theme="ae"],
 #visaPortalBody[data-visa-theme="ae"] {
- --visa-art: url("assets/visa-destination/ae.svg");
+ --visa-art: url("assets/dubai-city.webp");
  --visa-land: #203f49;
 }
 body[data-visa-detail]:not([data-visa-theme])[data-destination="om"],
 body[data-visa-theme="om"],
 #visaPortalBody[data-visa-theme="om"] {
- --visa-art: url("assets/visa-destination/om.svg");
+ --visa-art: url("assets/visa-landing/om.webp");
  --visa-land: #285852;
 }
 body[data-visa-detail]:not([data-visa-theme])[data-destination="tr"],
 body[data-visa-theme="tr"],
 #visaPortalBody[data-visa-theme="tr"] {
- --visa-art: url("assets/visa-destination/tr.svg");
+ --visa-art: url("assets/visa-landing/tr.webp");
  --visa-land: #64394c;
 }
 body[data-visa-detail]:not([data-visa-theme])[data-destination="eu"],
 body[data-visa-theme="eu"],
 #visaPortalBody[data-visa-theme="eu"] {
- --visa-art: url("assets/visa-destination/eu.svg");
+ --visa-art: url("assets/visa-landing/eu.webp");
  --visa-land: #384c79;
 }
 body[data-visa-detail]:not([data-visa-theme])[data-destination="cn"],
 body[data-visa-theme="cn"],
 #visaPortalBody[data-visa-theme="cn"] {
- --visa-art: url("assets/visa-destination/cn.svg");
+ --visa-art: url("assets/visa-landing/cn.webp");
  --visa-land: #762e37;
 }
 body[data-visa-detail]:not([data-visa-theme])[data-destination="az"],
 body[data-visa-theme="az"],
 #visaPortalBody[data-visa-theme="az"] {
- --visa-art: url("assets/visa-destination/az.svg");
+ --visa-art: url("assets/visa-landing/az.webp");
  --visa-land: #365a73;
 }
 body[data-visa-detail]:not([data-visa-theme])[data-destination="id"],
 body[data-visa-theme="id"],
 #visaPortalBody[data-visa-theme="id"] {
- --visa-art: url("assets/visa-destination/id.svg");
+ --visa-art: url("assets/visa-landing/id.webp");
  --visa-land: #335952;
 }
 body[data-visa-detail]:not([data-visa-theme])[data-destination="qa"],
 body[data-visa-theme="qa"],
 #visaPortalBody[data-visa-theme="qa"] {
- --visa-art: url("assets/visa-destination/qa.svg");
+ --visa-art: url("assets/visa-landing/qa.webp");
  --visa-land: #64364e;
 }
 body[data-visa-detail]:not([data-visa-theme])[data-destination="ru"],
 body[data-visa-theme="ru"],
 #visaPortalBody[data-visa-theme="ru"] {
- --visa-art: url("assets/visa-destination/ru.svg");
+ --visa-art: url("assets/visa-landing/ru.webp");
  --visa-land: #3b4b6e;
 }
 body[data-visa-detail]:not([data-visa-theme])[data-destination="th"],
 body[data-visa-theme="th"],
 #visaPortalBody[data-visa-theme="th"] {
- --visa-art: url("assets/visa-destination/th.svg");
+ --visa-art: url("assets/visa-landing/th.webp");
  --visa-land: #32565a;
 }
 
-/* Art has its own space instead of reducing contrast behind text. */
+/* Real image lives in the DOM, independent of backdrop filters and Safari pseudo layers. */
 body[data-visa-detail] .visa-detail-main .visa-detail-intro {
- background: var(--visa-land, #41152d);
- border-color: transparent;
- min-height: 216px;
- padding-inline-end: min(40%, 460px);
- display: flex;
- flex-direction: column;
- justify-content: center;
+ background: linear-gradient(150deg,var(--visa-land,#41152d),#32172e);border-color:#8e607d;
+ display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);min-height:0;
+ padding:0!important;align-items:stretch;isolation:auto;
 }
-body[data-visa-detail] .visa-detail-main .visa-detail-intro::before {
- inset: 0 0 0 auto;
- width: min(40%, 460px);
- background: linear-gradient(90deg, var(--visa-land, #41152d), transparent 23%), var(--visa-art, none) center / cover no-repeat;
+body[data-visa-detail] .visa-detail-main .visa-detail-intro::before{content:none!important;}
+.visa-intro-copy{min-width:0;padding:clamp(20px,4vw,45px);align-self:center}
+.visa-intro-copy>span{color:#ffebf4;font:760 .72rem/1.25 system-ui,sans-serif;letter-spacing:.13em}
+body[data-visa-detail] .visa-detail-intro .visa-intro-copy h1{
+ font-size:clamp(1.8rem,4.4vw,3.5rem);margin:.26em 0 .3em;letter-spacing:-.035em
 }
-body[data-visa-detail] .visa-detail-main .visa-detail-intro > span,
-body[data-visa-detail] .visa-detail-main .visa-detail-intro > p {
- color: #fff;
+body[data-visa-detail] .visa-detail-intro .visa-intro-copy p{font-size:.97rem;line-height:1.49}
+.visa-intro-image{position:relative;overflow:hidden;margin:0;min-width:0;min-height:210px;background:#6a5966}
+.visa-intro-image[hidden]{display:none!important}
+.visa-intro-photo{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:var(--visa-focal,50% 50%)}
+.visa-intro-image figcaption{
+ position:absolute;inset:auto 0 0;display:flex;align-items:end;justify-content:space-between;gap:7px;
+ background:linear-gradient(180deg,#17121e00,#17121ece 58%,#17121ef2);
+ color:#fff;padding:20px 12px 7px;font:650 .72rem/1.32 system-ui,sans-serif;pointer-events:none
 }
+.visa-intro-image .visa-intro-credit{pointer-events:auto;white-space:nowrap;color:white;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
+.visa-intro-caption{align-self:center}
+body[data-visa-theme=ae],body[data-visa-detail][data-destination=ae]{--visa-focal:50% 54%}
+body[data-visa-theme=eu],body[data-visa-detail][data-destination=eu]{--visa-focal:50% 41%}
+body[data-visa-theme=ru],body[data-visa-detail][data-destination=ru]{--visa-focal:50% 44%}
 #visaPortalBody[data-visa-theme] .vp-main,
 body[data-visa-detail] #visaPortalBody .vp-main {
  background: #fff;
@@ -92,10 +99,16 @@ body[data-visa-detail] .visa-application-page #visaPortalBody .vp-summary {
 }
 #visaPortalBody[data-visa-theme] .vp-summary-photo,
 body[data-visa-detail] #visaPortalBody .vp-summary-photo {
- background-image: linear-gradient(180deg,#02061700 24%,#020617f5 100%), var(--visa-art, none) !important;
- background-color: var(--visa-land, #413942);
- background-position: center;
- background-size: cover;
+ background:var(--visa-land,#413942)!important;
+ position:relative;height:clamp(145px,20vw,195px);overflow:hidden;isolation:isolate;
+}
+.vp-summary-photo .visa-summary-image{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+ object-position:var(--visa-focal,50% 50%);z-index:-2;
+}
+.vp-summary-photo::before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(180deg,transparent 42%,#170f209f 80%,#170f20e3);
 }
 #visaPortalBody[data-visa-theme] .vp-steps .current > span,
 body[data-visa-detail] #visaPortalBody .vp-steps .current > span {
@@ -122,17 +135,14 @@ body:not([data-visa-detail]) #visaPortalBody[data-visa-theme] .vp-top::after {
 body:not([data-visa-detail]) #visaPortalBody[data-visa-theme] .vp-top::after { inset-inline-end: 50px; }
 body:not([data-visa-detail]) #visaPortalBody[data-visa-theme] .vp-top { padding-inline-end: clamp(126px, 24vw, 238px); }
 @media (max-width: 640px) {
- body[data-visa-detail] .visa-detail-main .visa-detail-intro {
-  min-height: 0;
-  padding-inline-end: clamp(23px, 3.9vw, 51px);
-  padding-block-start: clamp(118px, 35vw, 172px);
+ body[data-visa-detail] .visa-detail-main .visa-detail-intro{
+  grid-template-columns:minmax(0,1fr);border-radius:18px;
  }
- body[data-visa-detail] .visa-detail-main .visa-detail-intro::before {
-  inset: 0 0 auto;
-  width: 100%;
-  height: clamp(109px, 32vw, 155px);
-  background: linear-gradient(0deg,var(--visa-land,#41152d), transparent 31%), var(--visa-art, none) 50% 58% / cover no-repeat;
- }
+ .visa-intro-image{order:-1;min-height:0;aspect-ratio:2.05;}
+ .visa-intro-copy{padding:15px 17px 18px}
+ body[data-visa-detail] .visa-detail-intro .visa-intro-copy h1{font-size:clamp(1.64rem,7vw,2.25rem)}
+ .visa-intro-image figcaption{padding:15px 8px 4px;}
+ body[data-visa-detail] #visaPortalBody .vp-summary-photo{height:clamp(150px,40vw,195px)}
  body:not([data-visa-detail]) #visaPortalBody[data-visa-theme] .vp-top {
   min-height: 52px;
   flex-wrap: wrap;
