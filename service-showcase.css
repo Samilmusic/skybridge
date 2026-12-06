@@ -110,3 +110,8 @@
  .sb-show-shot figcaption{left:5px;bottom:5px;font-size:.69rem;padding:4px 6px}
  .sb-show-shot small{display:none}
 }
+/* Each caption stays inside its own photo layer during the dissolve. */
+.sb-show-reel{isolation:isolate}
+.sb-show-shot{isolation:isolate;z-index:0}
+.sb-show-shot.sb-shot-safari{z-index:1}
+.sb-show-shot.sb-shot-aquarium{z-index:2}
