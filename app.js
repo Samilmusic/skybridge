@@ -148,7 +148,7 @@ async function loadPortal(){
   $('#cpRetry').onclick=loadPortal;
  }
 }
-document.addEventListener('DOMContentLoaded',()=>{
+function startCustomerPortal(){
  const open=$('#portalOpen'),close=$('#portalClose'),dialog=$('#portalDialog'),host=$('#portalContent');
  if(!open||!dialog||!host)return;
  const shellHeader=dialog.firstElementChild;
@@ -172,5 +172,6 @@ document.addEventListener('DOMContentLoaded',()=>{
  api?.auth.onAuthStateChange(event=>{
   if(event==='SIGNED_OUT'&&dialog.open){++state.generation;state.user=null;state.cases=[];renderSignIn();}
  });
-});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startCustomerPortal,{once:true});else startCustomerPortal();
 })();

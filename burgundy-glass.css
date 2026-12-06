@@ -344,3 +344,78 @@ body[data-visa-detail] .visa-application-page #vpFeedback:empty{display:none}
 body[data-visa-detail] .visa-detail-intro{padding-block:clamp(22px,3vw,37px)}
 body[data-visa-detail] .visa-detail-intro p{max-width:75ch}
 @media(max-width:1570px){body[data-visa-detail] .sb-help{display:none}}
+
+/* Repeated cards are lightweight translucent surfaces; dark falls support white type. */
+:root{
+ --sb-frost:linear-gradient(144deg,#fffffff0 0%,#fff9fbd1 48%,#f2dce8b8 100%);
+ --sb-frost-edge:#d9acbf;
+ --sb-frost-lift:inset 0 1px 1px #fff,inset 0 -1px 0 #fff9,0 10px 29px #57172d16;
+ --sb-wine-frost:linear-gradient(143deg,#773655ef 0%,#4c1d37ed 49%,#301026f5 100%);
+ --sb-wine-frost-lift:inset 0 1px 1px #ffe5ef86,inset 0 -1px 0 #f4b6d642,0 10px 24px #2d102a35;
+}
+.sb-page .sb-business-panel,.sb-page .sb-process-list article,
+body:has(.hero-photo) .light .step,
+body .sb-content .sb-card,body .sb-content .sb-demo{
+ background:var(--sb-frost);border:1px solid var(--sb-frost-edge);box-shadow:var(--sb-frost-lift);
+}
+.sb-page .sb-process-section,.sb-page .sb-visa-section,body:has(.hero-photo) .section.light{
+ background-image:radial-gradient(ellipse at 94% 0%,#ecd0e0 0%,transparent 59%),radial-gradient(ellipse at 2% 95%,#f1dce6 0%,transparent 55%);
+}
+.sb-page .sb-process-list article{border-radius:16px;padding-inline:clamp(13px,2vw,22px)}
+.sb-page .sb-experience-links a,.sb-page .sb-contact-details>*,body:has(.hero-photo) .hero .glass{
+ background:var(--sb-wine-frost);border-color:#cd9bb169;box-shadow:var(--sb-wine-frost-lift);
+}
+body:has(.hero-photo):not(.sb-page) .hero{
+ background-color:#381226;
+ background-image:linear-gradient(102deg,#270d20f5 0%,#391329dd 53%,#641f4a8f 100%),url("assets/burgundy-flow.svg?v=1");
+ background-size:cover;background-position:50% 52%;
+}
+body:has(.hero-photo) .hero .photo-label{
+ background:linear-gradient(120deg,#57213de8,#290c22de);border-color:#f4bad575;
+ box-shadow:inset 0 1px 0 #ffe0ed7d,0 5px 13px #24072155;
+}
+body:has(.hero-photo) .hero .photo-label,
+.sb-page .sb-experience-stamp{
+ -webkit-backdrop-filter:blur(9px) saturate(125%);backdrop-filter:blur(9px) saturate(125%);
+}
+body:has(main#grid) :is(.search,.card,.banner),
+body[data-fun-detail] :is(.booking-flow,.detail-booking,.detail-content){
+ background:var(--sb-frost);border-color:var(--sb-frost-edge);box-shadow:var(--sb-frost-lift);
+}
+body:has(main#grid),body[data-fun-detail]{
+ background:radial-gradient(ellipse at 92% 5%,#ecd1dd 0%,transparent 55%),radial-gradient(ellipse at 4% 54%,#f2dce6 0%,transparent 54%),#faf3f6;
+}
+body:has(main#grid) .search :is(input,select),
+body[data-fun-detail] .detail-booking :is(input,select,textarea){
+ background-color:#fffafd;color:#38152a;border-color:#ce9eb5;color-scheme:light;
+}
+body:has(main#grid) .card:hover{border-color:#ae5d83}
+body[data-visa-detail] .visa-application-page .vp-main,body[data-visa-detail] .vp-auth-card{
+ background:var(--sb-frost);border-color:var(--sb-frost-edge);box-shadow:var(--sb-frost-lift);
+}
+body[data-visa-detail] .visa-application-page .vp-summary{
+ background:var(--sb-wine-frost);box-shadow:var(--sb-wine-frost-lift);
+}
+@media(forced-colors:active){
+ .sb-page .sb-business-panel,.sb-page .sb-process-list article,.sb-page .sb-experience-links a,
+ body:has(.hero-photo) .light .step,body .sb-content .sb-card,body:has(main#grid) .card,
+ body[data-fun-detail] :is(.booking-flow,.detail-booking,.detail-content){border:1px solid CanvasText}
+}
+.sb-page .sb-home-form{background:var(--sb-wine-frost);border-color:#edabc66e;box-shadow:var(--sb-wine-frost-lift)}
+body:has(.hero-photo):not(.sb-page) .section:not(.light) .glass{
+ background:var(--sb-wine-frost);border-color:#da9ab66f;box-shadow:var(--sb-wine-frost-lift);
+}
+body:has(.hero-photo):not(.sb-page) .section .glass,body:has(main#grid) .card,
+body[data-fun-detail] .booking-flow{
+ -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+@media(max-width:350px){
+ .sb-site-header .sb-header-inner{gap:7px}
+ .sb-site-header .sb-header-actions{gap:5px}
+ .sb-site-header .sb-header-actions :is(.sb-account,.sb-menu-toggle){padding-inline:7px}
+}
+/* Contrast is explicit because these cards sit on both dark and light legacy shells. */
+body .sb-content :is(.sb-card,.sb-demo),
+body .sb-content :is(.sb-card,.sb-demo) :is(h2,h3,h4,strong){color:#36152a}
+body .sb-content :is(.sb-card,.sb-demo) :is(p,li,small){color:#603c50}
+body .sb-content :is(.sb-card,.sb-demo) a{color:#762448;text-decoration:underline;text-underline-offset:.2em}

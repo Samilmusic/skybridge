@@ -7,7 +7,7 @@
  <meta name="referrer" content="no-referrer">
  <title>Track your visa application | Sky Bridge</title>
  <link rel="canonical" href="https://skybridgefze.com/track-visa.html">
- <link rel="icon" href="assets/skybridge-favicon.ico" type="image/x-icon"><link rel="apple-touch-icon" href="assets/skybridge-touch.png"><link rel="stylesheet" href="brand-logo.css?v=bd46c50a30cf">
+ <link rel="icon" href="favicon.ico?v=f53ad370b8" type="image/x-icon" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="assets/skybridge-touch.png?v=d0da597ad1" sizes="180x180"><link rel="stylesheet" href="brand-logo.css?v=bd46c50a30cf">
  <style>
   *{box-sizing:border-box}
   [hidden]{display:none!important}
@@ -36,6 +36,10 @@
   .steps li{padding:.38rem .55rem;margin:.25rem 0;border-left:3px solid #e4b7cb;color:#442a38}
   .steps [aria-current=step]{border-left-color:#731c44;font-weight:750;background:#f4dfeb;border-radius:0 .45rem .45rem 0}
   #trackMessage{margin:.85rem 0;min-height:1.55rem;font-weight:600}
+  /* Keep the tracking fields solid; frost the two shared workspace panels. */
+  body{background:radial-gradient(ellipse at 83% 0%,#8e476c 0%,transparent 55%),linear-gradient(140deg,#311026,#571831 68%,#762e48)}
+  .panel{background:linear-gradient(142deg,#fffdfbf7 0%,#fff4f9ed 49%,#efd3e6e5 100%);border-color:#e8c2d7;box-shadow:inset 0 1px 0 #fff,0 1rem 2rem #1d081c42}
+  @media(forced-colors:active){.panel{border:1px solid CanvasText}}
  </style>
  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js"></script>
  <script defer src="config.js?v=6ce8f946ec9b"></script>

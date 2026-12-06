@@ -95,3 +95,21 @@ body.cp-portal-open{overflow:hidden}
  #portalDialog .cp-auth-icon{position:absolute;right:11px;top:13px;margin-top:0;width:37px;height:37px}
  #portalDialog .cp-auth form{padding:8px 3px}
 }
+
+/* One shared vapor gradient behind cards keeps the customer area glassy without per-card blur. */
+#portalDialog .cp-body{
+ background:radial-gradient(ellipse at 100% 0%,#f0cadf 0%,transparent 66%),linear-gradient(150deg,#fff8fc,#f6e9f0);
+}
+#portalDialog :is(.cp-hero,.cp-auth-intro){
+ background:radial-gradient(ellipse at 18% -22%,#a45879 0%,transparent 58%),linear-gradient(136deg,#66304de8,#361428f6 83%);
+ border:1px solid #80415f;box-shadow:inset 0 1px 1px #ffe2ed82,inset 0 -1px 0 #d686ae54,0 9px 21px #4c15312b;
+}
+#portalDialog :is(.cp-tile:not(.cp-tile-primary),.cp-case,.cp-empty,.cp-btn:not(.cp-primary)){
+ background:linear-gradient(142deg,#fffcfff2,#fffbfcc7 47%,#efd9e8bf);border-color:#d6adc3;
+ box-shadow:inset 0 1px 1px #fff,0 5px 16px #5d234214;
+}
+#portalDialog :is(.cp-tile-primary,.cp-btn.cp-primary){
+ background:linear-gradient(145deg,#783451,#501730);border-color:#743654;
+ box-shadow:inset 0 1px 0 #f5d2e66d,0 5px 13px #62243a25;
+}
+#portalDialog .cp-nav{background:linear-gradient(170deg,#fffdfded,#f9ecf4f5);box-shadow:inset 0 1px 0 #fff,0 -4px 14px #5d234210}
