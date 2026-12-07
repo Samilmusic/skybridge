@@ -132,8 +132,10 @@ function contact(){
   setBusy(true);announce('loading','loading','Sending your request…');
   try{
    const number=phoneData();
-   const result=await window.SkyBridge.enquiry({request_id:requestId,category:'general',name:name.value.trim(),email:email.value.trim(),
-     phone:number.text&&!number.text.startsWith('+')?'+'+number.text:number.text,service:interest.value,message:message.value.trim(),website:form.elements.website.value,consent:consent.checked});
+   const service=interest.value;
+   const category=service==='Technology & software'?'technology':'general';
+   const result=await window.SkyBridge.enquiry({request_id:requestId,category,name:name.value.trim(),email:email.value.trim(),
+     phone:number.text&&!number.text.startsWith('+')?'+'+number.text:number.text,service,message:message.value.trim(),website:form.elements.website.value,consent:consent.checked});
    if(typeof result?.reference!=='string'||!result.reference)throw Error('Response did not include a reference');
    form.reset();requestId='';
    announce('success','success','Request received. Your reference: {ref}.',{ref:result.reference},true);
